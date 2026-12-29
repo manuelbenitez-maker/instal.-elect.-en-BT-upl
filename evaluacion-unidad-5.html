@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación · Unidad V · Materiales, puesta a tierra y canalizaciones</title>
+<style>
+:root{--azul:#0c2340;--azul2:#16365e;--oro:#f5b700;--fondo:#f4f6f9;--texto:#1d2733;--suave:#5b6878;--linea:#dde3ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}
+header.t{border-left:6px solid var(--oro);padding:6px 0 6px 16px;margin-bottom:22px}
+header.t .k{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+h1{margin:4px 0 8px;font-size:clamp(1.5rem,4.5vw,2rem);color:var(--azul);line-height:1.2}
+.intro{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--suave);margin-bottom:18px}
+fieldset.q{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;margin:0 0 14px;min-width:0}
+legend{font-weight:700;color:var(--azul);padding:0 6px;font-size:16px;max-width:100%}
+label.op{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;margin:6px 0;border:1px solid var(--linea);border-radius:8px;cursor:pointer;font-size:15px}
+label.op:hover{background:#f7faff}
+label.op input{margin-top:4px;flex:0 0 auto;width:18px;height:18px}
+.fb{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;font-size:14px}
+.fb.good{display:block;background:#e3f4ec;color:#1f5c3a;border-left:4px solid #1f7a4d}
+.fb.bad{display:block;background:#fdecec;color:#7a1f1f;border-left:4px solid #b03a3a}
+.fb.warn{display:block;background:#fff8e1;color:#4a3d10;border-left:4px solid var(--oro)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:8px;border:0;cursor:pointer;background:var(--azul);color:#fff}
+button:hover{background:var(--azul2)}
+button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}
+#res{display:none;background:#fff;border:2px solid var(--azul);border-radius:10px;padding:16px 18px;font-size:16px;color:var(--azul);margin-top:8px}
+footer.p{margin-top:36px;font-size:13px;color:var(--suave);border-top:1px solid var(--linea);padding-top:12px}
+@media print{.sitio-nav,.acciones{display:none}}
+</style>
+</head>
+<body>
+<div class="sitio-nav" style="position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 14px;margin:0;background:#0c2340;color:#e8eef7;font:500 13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border-bottom:3px solid #f5b700;box-sizing:border-box"><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="index.html" style="color:#ffd166;text-decoration:none;font-weight:600;font-size:13px;line-height:1.3">&larr; Programa</a><a href="evaluacion-unidad-5.html" style="color:#ffd166;text-decoration:none;font-weight:600;font-size:13px;line-height:1.3">Evaluación de la unidad</a></span><span style="opacity:.85;font-size:12px">Instalaciones Eléctricas en BT</span></div>
+<main>
+<header class="t">
+  <p class="k">Evaluación · Instalaciones Eléctricas en Baja Tensión</p>
+  <h1>Unidad V · Materiales, puesta a tierra y canalizaciones</h1>
+</header>
+<div class="intro">
+  Responda las <strong>8 preguntas</strong> de selección múltiple. Cada pregunta tiene una sola respuesta correcta. Al presionar <strong>Corregir</strong> se muestra el resultado y la explicación de cada pregunta.
+</div>
+<div id="quiz"></div>
+<div class="acciones">
+  <button type="button" onclick="corregir()">Corregir evaluación</button>
+  <button type="button" class="sec" onclick="reiniciar()">Reiniciar</button>
+</div>
+<div id="res"></div>
+<footer class="p">
+  Instituto de Formación Profesional de Tercer Nivel “La Paz” · Res. MEC Nº 118/00<br>
+  Docente: %DOC%
+</footer>
+</main>
+<script>
+const DATA=[{"q": "La función principal de la puesta a tierra es:", "o": ["Aumentar la tensión de servicio", "Ofrecer un camino de baja impedancia para corrientes de falla y proteger a las personas", "Medir la energía", "Reducir la sección de los conductores"], "a": 1, "e": "Permite que la protección actúe ante una falla a masa."}, {"q": "En instalaciones según IEC, el conductor de protección (PE) se identifica con:", "o": ["Azul", "Negro", "Verde-amarillo", "Rojo"], "a": 2, "e": "La combinación verde-amarilla está reservada al conductor de protección."}, {"q": "El conductor de neutro se identifica habitualmente con color:", "o": ["Verde-amarillo", "Azul claro", "Marrón", "Negro"], "a": 1, "e": "El neutro se identifica con azul claro según la práctica normalizada."}, {"q": "Comparado con el aluminio, el cobre presenta:", "o": ["Menor conductividad", "Mayor conductividad y buena resistencia a la corrosión en interiores", "Mayor densidad de corriente sin ventajas", "Menor costo siempre"], "a": 1, "e": "Por su conductividad y estabilidad, el cobre es el material más usado en instalaciones de edificios."}, {"q": "Una canalización cerrada es:", "o": ["Bandeja perforada", "Tubería o conducto que encierra los conductores", "Cable al aire sin soporte", "Riel de montaje"], "a": 1, "e": "Las canalizaciones cerradas protegen los conductores de daños mecánicos."}, {"q": "La aislación XLPE, respecto de la PVC, se caracteriza por:", "o": ["Menor temperatura admisible", "Mayor temperatura admisible de operación", "No ser aislante", "Menor resistencia mecánica"], "a": 1, "e": "XLPE admite temperaturas de servicio más altas que PVC, lo que permite mayor capacidad de corriente."}, {"q": "Para circuitos de iluminación en instalaciones residenciales se usa habitualmente una sección de:", "o": ["0,5 mm²", "1,5 mm²", "10 mm²", "50 mm²"], "a": 1, "e": "1,5 mm² de cobre es la sección habitual en circuitos de iluminación, según el dimensionamiento de cada proyecto."}, {"q": "Las cajas de conexión deben instalarse de forma que:", "o": ["Queden ocultas y sin acceso", "Sean accesibles para inspección y mantenimiento", "Estén enterradas sin protección", "Se utilicen como conductores"], "a": 1, "e": "La accesibilidad permite revisar y mantener los empalmes."}];
+const root=document.getElementById('quiz');
+function render(){
+  DATA.forEach(function(q,i){
+    const f=document.createElement('fieldset'); f.className='q'; f.id='q'+i;
+    const lg=document.createElement('legend'); lg.textContent=(i+1)+'. '+q.q; f.appendChild(lg);
+    q.o.forEach(function(op,j){
+      const l=document.createElement('label'); l.className='op';
+      const r=document.createElement('input'); r.type='radio'; r.name='q'+i; r.value=j;
+      const t=document.createElement('span'); t.textContent=op;
+      l.appendChild(r); l.appendChild(t); f.appendChild(l);
+    });
+    const fb=document.createElement('div'); fb.className='fb'; fb.id='fb'+i; f.appendChild(fb);
+    root.appendChild(f);
+  });
+}
+function corregir(){
+  let ok=0, sin=0;
+  DATA.forEach(function(q,i){
+    const sel=document.querySelector('input[name=q'+i+']:checked');
+    const fb=document.getElementById('fb'+i);
+    if(!sel){ sin++; fb.className='fb warn'; fb.textContent='Sin responder. Respuesta correcta: '+q.o[q.a]+'. '+q.e; return; }
+    if(parseInt(sel.value,10)===q.a){ ok++; fb.className='fb good'; fb.textContent='Correcta. '+q.e; }
+    else { fb.className='fb bad'; fb.textContent='Incorrecta. Respuesta correcta: '+q.o[q.a]+'. '+q.e; }
+  });
+  const res=document.getElementById('res');
+  let msg = ok===DATA.length ? 'Dominio completo de la unidad.' : (ok>=6 ? 'Buen desempeño. Revise las preguntas incorrectas.' : 'Conviene repasar la unidad antes de continuar.');
+  res.style.display='block';
+  res.innerHTML='Resultado: <strong>'+ok+' / '+DATA.length+'</strong>'+(sin?' · Sin responder: '+sin:'')+'<br>'+msg;
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reiniciar(){
+  document.querySelectorAll('input[type=radio]').forEach(function(r){ r.checked=false; });
+  document.querySelectorAll('.fb').forEach(function(f){ f.className='fb'; f.textContent=''; });
+  const res=document.getElementById('res'); res.style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>

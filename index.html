@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instalaciones Eléctricas en Baja Tensión · Programa de estudio</title>
+<meta name="description" content="Programa y material de estudio de Instalaciones Eléctricas en Baja Tensión para Técnicos en Electricidad, con referencia a ANDE, Paraguay.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--azul:#0c2340;--azul2:#16365e;--oro:#f5b700;--fondo:#f4f6f9;--texto:#1d2733;--suave:#5b6878;--linea:#dde3ec;--ok:#1f7a4d;--pend:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6;font-size:16px}
+a{color:var(--azul2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:56px 0 48px;border-bottom:5px solid var(--oro)}
+.kicker{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+h1{margin:0 0 14px;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15}
+.lead{margin:0 0 22px;max-width:760px;font-size:clamp(1rem,2.4vw,1.15rem);opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
+nav.menu{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--linea)}
+nav.menu .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:0;padding-bottom:0}
+nav.menu a{padding:14px 12px;font-size:14px;color:var(--azul);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav.menu a:hover{border-bottom-color:var(--oro)}
+main section{padding:44px 0;border-bottom:1px solid var(--linea)}
+main section:last-of-type{border-bottom:0}
+h2{margin:0 0 6px;font-size:1.6rem;color:var(--azul)}
+.sub{margin:0 0 24px;color:var(--suave)}
+h3{margin:0 0 8px;font-size:1.1rem;color:var(--azul)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:20px}
+.dato .n{font-size:1.5rem;font-weight:700;color:var(--azul)}
+.dato .l{font-size:13px;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top;font-size:15px}
+th{background:var(--azul);color:#fff;font-weight:600}
+ul{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+.unidad{display:flex;flex-direction:column;gap:10px}
+.unidad .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#e3f4ec;color:var(--ok)}
+.badge.pend{background:#fff3d6;color:var(--pend)}
+.btn{display:inline-block;background:var(--azul);color:#fff!important;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:var(--azul2)}
+.btn.sec{background:#fff;color:var(--azul)!important;border:1px solid var(--azul)}
+.nota{background:#fff8e1;border-left:4px solid var(--oro);padding:14px 16px;border-radius:6px;font-size:14px;color:#4a3d10}
+.ref{font-size:14px;color:var(--suave)}
+footer{background:var(--azul);color:#c9d4e3;padding:28px 0;font-size:14px}
+footer strong{color:#fff}
+@media (max-width:720px){
+  header.hero{padding:36px 0 32px}
+  main section{padding:32px 0}
+  th,td{padding:8px;font-size:14px}
+  .unidad .top{flex-direction:column}
+}
+@media print{nav.menu{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Instituto de Formación Profesional de Tercer Nivel “La Paz” · Res. MEC Nº 118/00</p>
+    <h1>Instalaciones Eléctricas en Baja Tensión</h1>
+    <p class="lead">Material de estudio para Técnicos en Electricidad: cálculo, selección y montaje de instalaciones de hasta 600 V, con referencia al suministro de la ANDE en el Paraguay.</p>
+    <div class="chips">
+      <span>2.º curso</span>
+      <span>4.º semestre</span>
+      <span>80 horas · 40 teoría · 40 práctica</span>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#datos">Datos</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#contenidos">Contenidos</a>
+    <a href="#metodologia">Metodología</a>
+    <a href="#evaluacion">Evaluación</a>
+    <a href="#bibliografia">Bibliografía</a>
+    <a href="#evaluaciones">Evaluaciones</a>
+    <a href="#recursos">Recursos</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="datos">
+  <h2>Datos generales</h2>
+  <p class="sub">Identificación de la asignatura y contexto de referencia.</p>
+  <div class="grid">
+    <div class="card dato"><div class="l">Materia</div><div class="n" style="font-size:1.1rem">Instalaciones Eléctricas en Baja Tensión</div></div>
+    <div class="card dato"><div class="l">Curso</div><div class="n">2.º</div></div>
+    <div class="card dato"><div class="l">Semestre</div><div class="n">Cuarto</div></div>
+    <div class="card dato"><div class="l">Carga horaria</div><div class="n">80 h</div></div>
+    <div class="card dato"><div class="l">Teoría / Práctica</div><div class="n">40 h / 40 h</div></div>
+    <div class="card dato"><div class="l">Docente</div><div class="n" style="font-size:1.1rem">Ing. Manuel Alejandro Benítez Ojeda</div></div>
+  </div>
+  <br>
+  <table>
+    <tr><th style="width:32%">Distribuidor de referencia</th><td>ANDE (Administración Nacional de Electricidad), Paraguay</td></tr>
+    <tr><th>Sistema de referencia en baja tensión</th><td>Trifásico tetrafilar 220/380 V, 50 Hz (verificar la versión vigente de las normas de ANDE)</td></tr>
+    <tr><th>Moneda de los cálculos de costo</th><td>Guaraníes (Gs.)</td></tr>
+    <tr><th>Docente</th><td>Ing. Manuel Alejandro Benítez Ojeda</td></tr>
+    <tr><th>Marco de referencia técnica</th><td>IEC 60364 (instalaciones eléctricas de baja tensión), reglamentación de ANDE y pliego tarifario vigente</td></tr>
+  </table>
+</section>
+
+<section id="fundamentacion">
+  <h2>Fundamentación</h2>
+  <p class="sub">Por qué esta materia es central en la formación del técnico electricista.</p>
+  <p>El programa de Instalaciones Eléctricas en Baja Tensión es fundamental dentro de la carrera, ya que presenta el estudio de las disposiciones legales, reglamentarias, normativas y de suministro que rigen los requisitos de seguridad que deben cumplir las instalaciones eléctricas del usuario. Asimismo, brinda a los alumnos el estudio de los elementos básicos que intervienen en el diseño de instalaciones con tensión de alimentación menor o igual a 600 V.</p>
+</section>
+
+<section id="objetivos">
+  <h2>Objetivos</h2>
+  <p class="sub">Competencias que el estudiante debe alcanzar al finalizar la materia.</p>
+  <div class="card">
+    <h3>Objetivo general</h3>
+    <p>Diseñar instalaciones eléctricas en baja tensión, aplicando las normas y cálculos para seleccionar conductores, canalizaciones y equipos que funcionan con tensiones menores o iguales a 600 V.</p>
+  </div>
+  <br>
+  <div class="card">
+    <h3>Objetivos específicos</h3>
+    <ul>
+      <li>Explicar los tipos de carga que normalmente se instalan en conjuntos residenciales, comerciales e industriales, y calcular las corrientes nominales de cada una de las cargas.</li>
+      <li>Aplicar los marcos de referencia para las líneas de la empresa suministradora, en cuanto a las tensiones de distribución y estructuración de sus redes, y diseñar las instalaciones para recibir la acometida.</li>
+      <li>Aplicar la estructura de las tarifas eléctricas en baja tensión y calcular el costo de la facturación de los consumos según la tarifa aplicable.</li>
+      <li>Calcular y seleccionar los dispositivos de protección contra sobrecorriente de hasta 600 V, su aplicación y sus ventajas comparativas.</li>
+      <li>Calcular y seleccionar el calibre y aislamiento de los conductores, los diferentes tipos de canalizaciones, soportes y cajas de conexión, para conductores de hasta 600 V.</li>
+      <li>Calcular y seleccionar los tableros y paneles de alumbrado y control de hasta 600 V.</li>
+      <li>Realizar un proyecto de instalaciones eléctricas de hasta 600 V, considerando el marco normativo de las partes que lo rigen.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contenidos">
+  <h2>Contenidos por unidad</h2>
+  <p class="sub">Cada unidad incluye su programa temático y, cuando está disponible, el material interactivo.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad I · Carga y demanda</h3><span class="badge ok">Disponible</span></div>
+      <ul>
+        <li>Tipos de carga</li>
+        <li>Requisitos normativos</li>
+        <li>Cálculo de las corrientes nominales</li>
+        <li>Corrección del factor de potencia</li>
+      </ul>
+      <a class="btn" href="unidad-1-carga-demanda.html">Abrir unidad</a>
+    </div>
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad II · Suministro eléctrico</h3><span class="badge ok">Disponible (2 versiones)</span></div>
+      <ul>
+        <li>Características de las líneas de suministro</li>
+        <li>Requisitos legales y normativos</li>
+        <li>Equipos de medición de consumos</li>
+        <li>Elementos de la acometida</li>
+        <li>Procedimiento para obtener el suministro</li>
+      </ul>
+      <a class="btn" href="unidad-2a-suministro-acometida.html">Versión A · Suministro, acometida y medición</a>
+      <a class="btn sec" href="unidad-2b-lineas-suministro.html">Versión B · Líneas de suministro</a>
+    </div>
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad III · Estructura tarifaria</h3><span class="badge ok">Disponible (2 versiones)</span></div>
+      <ul>
+        <li>Estructura tarifaria en baja tensión</li>
+        <li>Requisitos legales y normativos</li>
+        <li>Costo de las tarifas</li>
+      </ul>
+      <a class="btn" href="unidad-3a-estructura-tarifaria.html">Versión A · Estructura tarifaria</a>
+      <a class="btn sec" href="unidad-3b-tarifas-ande.html">Versión B · Tarifas ANDE</a>
+    </div>
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad IV · Sobrecorrientes</h3><span class="badge ok">Disponible</span></div>
+      <ul>
+        <li>Estudio de las sobrecorrientes</li>
+        <li>Dispositivos de protección</li>
+        <li>Requisitos normativos</li>
+        <li>Cálculo y selección</li>
+      </ul>
+      <a class="btn" href="unidad-4-sobrecorrientes.html">Abrir unidad</a>
+    </div>
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad V · Materiales y canalizaciones</h3><span class="badge ok">Disponible</span></div>
+      <ul>
+        <li>Materiales conductores y aislantes</li>
+        <li>Puesta a tierra</li>
+        <li>Canalizaciones cerradas y abiertas</li>
+        <li>Cajas de conexión</li>
+        <li>Requisitos normativos · Cálculo y selección</li>
+      </ul>
+      <a class="btn" href="unidad-5-materiales-canalizaciones.html">Abrir unidad</a>
+    </div>
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad VI · Tableros y paneles</h3><span class="badge ok">Disponible</span></div>
+      <ul>
+        <li>Tableros de distribución</li>
+        <li>Paneles de alumbrado y control</li>
+        <li>Canales auxiliares</li>
+        <li>Requisitos normativos · Cálculo y selección</li>
+      </ul>
+      <a class="btn" href="unidad-6-tableros.html">Abrir unidad</a>
+    </div>
+
+    <div class="card unidad">
+      <div class="top"><h3>Unidad VII · Proyecto</h3><span class="badge ok">Disponible</span></div>
+      <ul>
+        <li>Planeación</li>
+        <li>Memoria técnico descriptiva</li>
+        <li>Planos</li>
+        <li>Lista de materiales y equipo</li>
+        <li>Presupuesto</li>
+      </ul>
+      <a class="btn" href="unidad-7-proyecto.html">Abrir unidad</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="evaluaciones">
+  <h2>Evaluaciones por unidad</h2>
+  <p class="sub">Ocho preguntas de selección múltiple por unidad, con corrección inmediata y explicación.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Unidad I</h3>
+      <p class="ref">Carga y demanda eléctrica</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-1.html">Realizar evaluación</a>
+    </div>
+    <div class="card">
+      <h3>Unidad II</h3>
+      <p class="ref">Suministro eléctrico</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-2.html">Realizar evaluación</a>
+    </div>
+    <div class="card">
+      <h3>Unidad III</h3>
+      <p class="ref">Estructura tarifaria en baja tensión</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-3.html">Realizar evaluación</a>
+    </div>
+    <div class="card">
+      <h3>Unidad IV</h3>
+      <p class="ref">Sobrecorrientes y protección</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-4.html">Realizar evaluación</a>
+    </div>
+    <div class="card">
+      <h3>Unidad V</h3>
+      <p class="ref">Materiales, puesta a tierra y canalizaciones</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-5.html">Realizar evaluación</a>
+    </div>
+    <div class="card">
+      <h3>Unidad VI</h3>
+      <p class="ref">Tableros y paneles</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-6.html">Realizar evaluación</a>
+    </div>
+    <div class="card">
+      <h3>Unidad VII</h3>
+      <p class="ref">Planeación y proyecto</p>
+      <p class="ref">8 preguntas de selección múltiple</p>
+      <a class="btn" href="evaluacion-unidad-7.html">Realizar evaluación</a>
+    </div>
+  </div>
+</section>
+
+<section id="metodologia">
+  <h2>Sugerencias metodológicas</h2>
+  <p class="sub">Forma de trabajo recomendada para el curso.</p>
+  <div class="card">
+    <p>La parte inicial de cada unidad es expositiva, para establecer los conceptos y brindar un marco teórico del tema. Los conocimientos se afianzan mediante ejemplos prácticos en clase y la revisión de planos eléctricos ya existentes. Luego, los estudiantes realizan pequeños proyectos de instalaciones de cada uno de los temas.</p>
+    <p>Las tareas y ejercicios desarrollan habilidades en el manejo de herramientas de dibujo y diseño, donde se aplican los conocimientos para la elaboración de planos eléctricos.</p>
+  </div>
+</section>
+
+<section id="evaluacion">
+  <h2>Evaluación</h2>
+  <p class="sub">La evaluación acompaña todo el proceso de enseñanza y aprendizaje.</p>
+  <table>
+    <tr><th style="width:24%">Prueba escrita</th><td>Fichas de investigación, mapas conceptuales, síntesis, elaboración de informes, control de lectura.</td></tr>
+    <tr><th>Prueba oral</th><td>Exposiciones que incluyan el planteo de un problema y la respuesta con un método de solución.</td></tr>
+    <tr><th>Prueba práctica</th><td>Trabajo de campo, trabajo etnográfico, trabajos grupales, pruebas con libro abierto, estudio de casos y dilemas morales.</td></tr>
+  </table>
+</section>
+
+<section id="bibliografia">
+  <h2>Bibliografía</h2>
+  <p class="sub">Referencias sugeridas para profundizar los temas.</p>
+  <div class="card">
+    <ul class="ref" style="font-size:15px;color:var(--texto)">
+      <li>Carmona, D. <em>Manual de Instalaciones Eléctricas</em>, 2.ª ed. Abecedario.</li>
+      <li>Colmenar, A.; Hernández, J. L. <em>Instalaciones eléctricas en baja tensión: diseño, cálculo, seguridad y montaje</em>. Ra-ma.</li>
+      <li>Siemens. <em>Manual de Baja Tensión: criterios de selección de aparatos de maniobra e indicaciones para el proyecto de instalaciones y distribución</em>. Marcombo.</li>
+      <li>Toledano, J. C.; Sanz, J. L. <em>Instalaciones Eléctricas de Enlace y Centros de Transformación</em>. Thomson.</li>
+      <li>Laguna, Á. <em>Instalaciones Eléctricas de Baja Tensión en Edificio de Viviendas. Cálculos eléctricos</em>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="recursos">
+  <h2>Recursos</h2>
+  <p class="sub">Documentos descargables del programa oficial.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Programa de estudio (PDF)</h3>
+      <p class="ref">Documento oficial de la materia, versión completa.</p>
+      <a class="btn" href="programa/programa-instalaciones-bt.pdf">Descargar PDF</a>
+    </div>
+  </div>
+  <br>
+  <div class="nota">
+    <strong>Nota técnica:</strong> los valores de tensión, tarifas, precios y límites normativos cambian con el tiempo. Antes de aplicarlos en un proyecto real, verificar la versión vigente de la normativa de ANDE, del pliego tarifario y de las normas IEC 60364. El contenido de este sitio es material didáctico y no sustituye el proyecto firmado por un profesional habilitado.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Instituto de Formación Profesional de Tercer Nivel “La Paz”</strong> · Res. MEC Nº 118/00</p>
+    <p>Docente: Ing. Manuel Alejandro Benítez Ojeda</p>
+    <p>Proyecto de renovación educativa · Electricidad Industrial · Paraguay</p>
+  </div>
+</footer>
+
+</body>
+</html>

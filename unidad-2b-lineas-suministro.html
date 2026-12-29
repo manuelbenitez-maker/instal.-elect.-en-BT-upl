@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Unidad II — Líneas de Suministro, Normativa, Medición y Acometida Eléctrica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --chip-bg: #f5e6c4;
+      --secondary-btn-border: #c8c4b8;
+      --tint-positive-bg: #e7f2ec;
+      --tint-secondary-bg: #e5eff3;
+      --tint-error-bg: #fbeae8;
+      --wire-neutral: #1d63b8;
+      --wire-phase-1: #7a421d;
+      --wire-phase-2: #17181a;
+      --wire-phase-3: #6c7075;
+      --wire-pe-green: #2b6e52;
+      --wire-pe-yellow: #f2b705;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-subhead {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Quick TOC Anchor Nav */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .toc-link .toc-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Crisp white figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.35rem + 1.1vw, 2.3rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .figure-card-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-layout-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-danger-armed:hover {
+      background: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Chips & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--chip-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-positive {
+      background: var(--tint-positive-bg);
+      color: var(--positive);
+    }
+    .tag-secondary {
+      background: var(--tint-secondary-bg);
+      color: var(--secondary);
+    }
+    .tag-error {
+      background: var(--tint-error-bg);
+      color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Color swatches for conductors */
+    .wire-swatch {
+      display: inline-block;
+      width: 18px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+    }
+    .swatch-blue { background: var(--wire-neutral); }
+    .swatch-pe {
+      background: linear-gradient(135deg, var(--wire-pe-green) 50%, var(--wire-pe-yellow) 50%);
+    }
+    .swatch-brown { background: var(--wire-phase-1); }
+    .swatch-black { background: var(--wire-phase-2); }
+    .swatch-gray { background: var(--wire-phase-3); }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--secondary-btn-border);
+      border-radius: var(--rounded);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-range {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Interactive Schematic Stages */
+    .schematic-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .schematic-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Chain / Acometida interactive node buttons */
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chain-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chain-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .chain-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .chain-btn.is-active .chain-num {
+      color: var(--primary-container);
+    }
+    .chain-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Checklist rows */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+    .checklist-item.is-done {
+      background: var(--tint-positive-bg);
+    }
+    .check-toggle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .checklist-item.is-done .check-toggle {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Collapsible details */
+    details.inline-detail {
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+    details.inline-detail summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Chart container height */
+    .chart-wrap {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .calc-results-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .calc-results-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .footer-note {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .status-banner.is-positive {
+      border-left-color: var(--positive);
+      background: var(--tint-positive-bg);
+    }
+    .status-banner.is-warning {
+      border-left-color: var(--warning);
+      background: var(--chip-bg);
+    }
+
+    /* Mobile layout shift */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .split-layout,
+      .split-layout-even {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .btn-row .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="sitio-nav" style="position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 14px;margin:0;background:#0c2340;color:#e8eef7;font:500 13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border-bottom:3px solid #f5b700;box-sizing:border-box"><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="index.html" style="color:#ffd166;text-decoration:none;font-weight:600;font-size:13px;line-height:1.3">&larr; Programa</a><a href="evaluacion-unidad-2.html" style="color:#ffd166;text-decoration:none;font-weight:600;font-size:13px;line-height:1.3">Evaluación de la unidad</a></span><span style="opacity:.85;font-size:12px">Instalaciones Eléctricas en BT</span></div>
+  <main class="page-grid">
+
+    <!-- ENCABEZADO DOSSIER -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unidad II</span>
+          <span class="dossier-meta">Instalaciones Eléctricas · Suministro, Normativa y Enlace</span>
+        </div>
+        <span class="dossier-meta">Guía Técnica Interactiva</span>
+      </div>
+
+      <h1 class="title">Del punto de distribución al tablero interior: suministro, normativa y acometida</h1>
+      <p class="standfirst">
+        Cómo se caracterizan las líneas de abastecimiento eléctrico, qué exigencias legales y de seguridad las regulan, cómo se mide la energía consumida, qué elementos conforman la acometida y cuál es el trámite completo para habilitar el servicio.
+      </p>
+
+      <nav class="toc-strip" aria-label="Índice de la Unidad II">
+        <a class="toc-link" href="#sec-lineas"><span class="toc-code">01</span> Líneas de suministro</a>
+        <a class="toc-link" href="#sec-normativa"><span class="toc-code">02</span> Requisitos legales</a>
+        <a class="toc-link" href="#sec-medicion"><span class="toc-code">03</span> Medición de consumos</a>
+        <a class="toc-link" href="#sec-acometida"><span class="toc-code">04</span> Elementos de la acometida</a>
+        <a class="toc-link" href="#sec-procedimiento"><span class="toc-code">05</span> Trámite de suministro</a>
+      </nav>
+    </header>
+
+    <!-- CIFRAS CLAVE DE REFERENCIA -->
+    <section aria-label="Parámetros normativos de referencia" class="kpi-grid reveal-section">
+      <div class="figure-card">
+        <div class="figure-card-label">Aislamiento de enlace</div>
+        <div class="value">0,6 / 1 kV</div>
+        <p class="figure-card-caption">Tensión asignada para redes aéreas trenzadas, acometidas y líneas generales de alimentación (XLPE/EPR).</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-card-label">Caída de tensión límite</div>
+        <div class="value">0,5 % – 3,5 %</div>
+        <p class="figure-card-caption">Máximo de 0,5 % en línea general con contadores centralizados y 3,0 % a 3,5 % en circuitos finales de baja tensión.</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-card-label">Aislamiento mínimo</div>
+        <div class="value">≥ 0,5 MΩ</div>
+        <p class="figure-card-caption">Resistencia dieléctrica mínima exigida en ensayos a 500 V CC para instalaciones de 50 a 500 V CA.</p>
+      </div>
+      <div class="figure-card">
+        <div class="figure-card-label">Puesta a tierra</div>
+        <div class="value">≤ 20 Ω / ≤ 5 Ω</div>
+        <p class="figure-card-caption">Límite en edificios sin pararrayos (20 Ω) y con sistema de protección contra descargas atmosféricas (5 Ω).</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 01: CARACTERÍSTICAS DE LAS LÍNEAS DE SUMINISTRO -->
+    <section id="sec-lineas" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Características de las líneas de suministro</span>
+        </div>
+        <span class="dossier-meta">Tensiones · Trazados · Esquemas de neutro</span>
+      </div>
+
+      <h2 class="section-heading">Niveles de tensión, continuidad de servicio y regímenes de neutro determinan la red de entrega</h2>
+      <p class="section-subhead">Toda línea de suministro se define por su nivel eléctrico, su modalidad constructiva y la forma en que conecta el neutro y las masas a tierra.</p>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            Las redes de distribución pública operan bajo niveles normalizados por la norma <strong>IEC 60038</strong>. En <strong>Baja Tensión (BT)</strong> —instalaciones hasta 1.000 V en corriente alterna— predominan los sistemas trifásicos de tres o cuatro hilos en <strong>230/400 V a 50 Hz</strong> o <strong>120/208 V y 277/480 V a 60 Hz</strong>, además de configuraciones monofásicas <strong>120/240 V</strong> y sistemas regionales de <strong>3×220/380 V</strong> o 220 V fase-neutro. Por encima de 1 kV y hasta 36 kV se ubican las redes de <strong>Media Tensión (MT)</strong>, que alimentan centros de transformación MT/BT —con un radio típico de cobertura en BT cercano a 300 m— o suministran energía en líneas rurales monofásicas con retorno por tierra (LMRT) de <strong>13,8 kV</strong> cuando el tramo supera los 1.000 m.
+          </p>
+          <p class="prose">
+            En cuanto a su continuidad, los reglamentos distinguen entre el <strong>suministro normal</strong> —efectuado por una única distribuidora en un solo punto de entrega— y el <strong>suministro complementario o de seguridad</strong>, destinado a instalaciones críticas que no admiten cortes prolongados. Este último puede resolverse mediante alimentación en <strong>anillo o bucle MT</strong> (que permite aislar fallas sin perder servicio), doble línea en paralelo con enclavamiento automático (prioritaria y de socorro), o mediante un grupo electrógeno propio y sistemas SAI/UPS que entran en operación automáticamente en 4 a 6 segundos cuando la tensión de red cae por debajo del <strong>70 % de su valor nominal</strong>.
+          </p>
+          <p class="prose">
+            Por su trazado físico, las líneas se ejecutan de forma <strong>aérea</strong> —con haz de cables trenzados aislados de 0,6/1 kV sobre postes o posados en fachada a una altura mínima de 2,5 m del suelo y separados 5 cm del muro, reservando el cable desnudo para zonas rurales justificadas— o de forma <strong>subterránea</strong>, enterradas a 0,6 m en aceras y 0,8 m en calzadas sobre cama de arena cribada, con protección mecánica y cinta de señalización a 0,25 m sobre el cable, o canalizadas en tubos y galerías registrables.
+          </p>
+        </div>
+
+        <aside class="aside-box" aria-label="Conductores y secciones mínimas">
+          <h3 class="aside-box-title">Secciones mínimas y código de colores</h3>
+          <p style="margin-top:0; font-size:0.9375rem;">
+            Los conductores de enlace y distribución interior deben ser de cobre o aluminio con tensión de aislamiento acorde al circuito (<strong>0,6/1 kV</strong> en acometidas y LGA; mínimo <strong>450/750 V</strong> en canalizaciones interiores) y propiedades no propagadoras de incendio con emisión de humos y opacidad reducida.
+          </p>
+          <ul style="padding-left:1.1rem; margin:0; font-size:0.9375rem; display:grid; gap:var(--space-xs);">
+            <li><span class="wire-swatch swatch-blue" aria-hidden="true"></span><strong>Neutro (N):</strong> Azul (o previsión de paso a neutro).</li>
+            <li><span class="wire-swatch swatch-pe" aria-hidden="true"></span><strong>Protección (PE):</strong> Verde–amarillo exclusivo.</li>
+            <li><span class="wire-swatch swatch-brown" aria-hidden="true"></span><span class="wire-swatch swatch-black" aria-hidden="true"></span><span class="wire-swatch swatch-gray" aria-hidden="true"></span><strong>Fases (L1, L2, L3):</strong> Marrón, negro y gris.</li>
+            <li><strong>Secciones mínimas (Regl. BT ANDE):</strong> <span class="mono">4 mm²</span> en líneas principales, seccionales y troncos de circuito; <span class="mono">2 mm²</span> en ramales y tomas trifásicas; <span class="mono">1,5 mm²</span> en toma monofásica; <span class="mono">1 mm²</span> en luminarias. En servicio aéreo MT, mínimo <span class="mono">10 mm² Cu</span>.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVO 1: ESQUEMAS DE CONEXIÓN A TIERRA (TT, TN-C, TN-S, IT) -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <div class="figure-card-label">Explorador Técnico · IEC 60364</div>
+            <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 0 0;">Regímenes de neutro y esquemas de puesta a tierra en BT</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Seleccionar esquema de conexión a tierra">
+            <button type="button" class="btn btn-tab is-active" id="btn-scheme-TT" aria-pressed="true" onclick="selectEarthingScheme('TT')">Esquema TT</button>
+            <button type="button" class="btn btn-tab" id="btn-scheme-TNC" aria-pressed="false" onclick="selectEarthingScheme('TNC')">Esquema TN-C</button>
+            <button type="button" class="btn btn-tab" id="btn-scheme-TNS" aria-pressed="false" onclick="selectEarthingScheme('TNS')">Esquema TN-S</button>
+            <button type="button" class="btn btn-tab" id="btn-scheme-IT" aria-pressed="false" onclick="selectEarthingScheme('IT')">Esquema IT</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="schematic-box">
+            <svg id="svg-earthing" viewBox="0 0 640 270" role="img" aria-labelledby="earthing-svg-title">
+              <title id="earthing-svg-title">Diagrama del esquema de conexión a tierra seleccionado</title>
+              <!-- Grid background lines -->
+              <rect x="0" y="0" width="640" height="270" fill="var(--surface-container-low)" />
+              <!-- Source Transformer box -->
+              <rect x="24" y="26" width="136" height="145" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="92" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">FUENTE MT/BT</text>
+              <circle cx="92" cy="84" r="18" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="92" cy="108" r="18" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="48" y="88" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Y / Δ</text>
+
+              <!-- Phase conductors L1, L2, L3 -->
+              <line x1="160" y1="62" x2="540" y2="62" stroke="var(--wire-phase-1)" stroke-width="2.5" />
+              <line x1="160" y1="84" x2="540" y2="84" stroke="var(--wire-phase-2)" stroke-width="2.5" />
+              <line x1="160" y1="106" x2="540" y2="106" stroke="var(--wire-phase-3)" stroke-width="2.5" />
+              <text x="176" y="56" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">L1 / L2 / L3</text>
+
+              <!-- Neutral / PEN line -->
+              <line id="svg-n-line" x1="160" y1="132" x2="540" y2="132" stroke="var(--wire-neutral)" stroke-width="2.5" />
+              <text id="svg-n-label" x="176" y="126" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--wire-neutral)">N (Neutro distribuido)</text>
+
+              <!-- Dedicated PE line (visible in TN-S) -->
+              <line id="svg-pe-line" x1="160" y1="158" x2="540" y2="158" stroke="var(--wire-pe-green)" stroke-width="2.5" stroke-dasharray="6 3" opacity="0.2" />
+              <text id="svg-pe-label" x="176" y="152" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--wire-pe-green)" opacity="0.2">PE (Protección independiente)</text>
+
+              <!-- Source Earth / Impedance -->
+              <line x1="92" y1="126" x2="92" y2="210" stroke="var(--outline)" stroke-width="2" />
+              <rect id="svg-it-imp" x="78" y="168" width="28" height="24" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" opacity="0" />
+              <text id="svg-it-imp-txt" x="92" y="184" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)" opacity="0">Z</text>
+              <!-- Ground symbol source -->
+              <line x1="74" y1="210" x2="110" y2="210" stroke="var(--outline)" stroke-width="2" />
+              <line x1="80" y1="217" x2="104" y2="217" stroke="var(--outline)" stroke-width="2" />
+              <line x1="86" y1="224" x2="98" y2="224" stroke="var(--outline)" stroke-width="2" />
+              <text id="svg-source-ground-txt" x="92" y="244" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Tierra de servicio (Rn)</text>
+
+              <!-- Protection Device Box -->
+              <rect x="330" y="46" width="84" height="98" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+              <text id="svg-prot-title" x="372" y="39" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">DDR 30/300 mA</text>
+              <line x1="348" y1="62" x2="394" y2="54" stroke="var(--secondary)" stroke-width="2" />
+              <line x1="348" y1="84" x2="394" y2="76" stroke="var(--secondary)" stroke-width="2" />
+              <line x1="348" y1="106" x2="394" y2="98" stroke="var(--secondary)" stroke-width="2" />
+              <rect x="346" y="114" width="52" height="22" rx="2" fill="var(--chip-bg)" />
+              <text id="svg-prot-sub" x="372" y="129" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--tertiary)">DISPARO</text>
+
+              <!-- Consumer Load / Exposed Conductive Part -->
+              <rect x="492" y="42" width="124" height="128" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="554" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">RECEPTOR</text>
+              <rect x="520" y="76" width="68" height="44" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="554" y="102" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">MASA</text>
+
+              <!-- Local earth connection (TT & IT) vs Neutral link (TN) -->
+              <line id="svg-local-earth-line" x1="554" y1="120" x2="554" y2="210" stroke="var(--wire-pe-green)" stroke-width="2.5" />
+              <line id="svg-tn-bridge" x1="554" y1="120" x2="554" y2="158" stroke="var(--wire-pe-green)" stroke-width="2.5" opacity="0" />
+              <line id="svg-tnc-bridge" x1="520" y1="132" x2="520" y2="100" stroke="var(--wire-pe-green)" stroke-width="2.5" opacity="0" />
+
+              <!-- Ground symbol local -->
+              <g id="svg-local-ground-group">
+                <line x1="536" y1="210" x2="572" y2="210" stroke="var(--wire-pe-green)" stroke-width="2" />
+                <line x1="542" y1="217" x2="566" y2="217" stroke="var(--wire-pe-green)" stroke-width="2" />
+                <line x1="548" y1="224" x2="560" y2="224" stroke="var(--wire-pe-green)" stroke-width="2" />
+                <text id="svg-local-ground-txt" x="554" y="244" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">Tierra local (Ra)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="earthing-detail" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <span class="tag tag-secondary" id="earthing-badge">Uso general en BT pública</span>
+              <span class="mono" style="font-size:var(--label-size); color:var(--on-surface-variant);" id="earthing-letters">T = Tierra · T = Masas a tierra</span>
+            </div>
+            <h4 id="earthing-title" style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">Esquema TT: Tierras independientes de fuente y receptor</h4>
+            <p id="earthing-desc" style="margin:0; font-size:0.95rem;">
+              El neutro del transformador se conecta a una toma de tierra de servicio y las masas metálicas de la instalación se conectan a electrodos de tierra propios del usuario. Es el esquema habitual para consumidores alimentados desde la red pública de baja tensión.
+            </p>
+            <div class="aside-box" style="margin-top:var(--space-xs);">
+              <div class="aside-box-title">Protección y restricciones normativas</div>
+              <p id="earthing-rule" style="margin:0; font-size:0.9375rem;">
+                Como la corriente de defecto a tierra queda limitada por las resistencias de los electrodos, los interruptores de sobreintensidad no son fiables ante fallos a masa: es obligatorio instalar un <strong>Interruptor Diferencial Residual (DDR)</strong> en cabecera (30 mA para circuitos terminales).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: REQUISITOS LEGALES Y NORMATIVOS -->
+    <section id="sec-normativa" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Requisitos legales y normativos</span>
+        </div>
+        <span class="dossier-meta">IEC 60364 · Reglamentos BT/MT · Calidad de Red</span>
+      </div>
+
+      <h2 class="section-heading">Seguridad eléctrica, calidad de onda y verificaciones obligatorias antes de energizar</h2>
+      <p class="section-subhead">Ninguna instalación puede conectarse a la red pública sin cumplir las disposiciones de la distribuidora, proteger contra contactos directos e indirectos y aprobar sus ensayos iniciales.</p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <span class="tag">Marco Legal y Técnico</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-sm) 0;">Normas internacionales y reglamentos locales</h3>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+            Las instalaciones deben respetar simultáneamente los textos legales nacionales —como la <strong>Ley N° 966 (Art. 104)</strong> y los Reglamentos de Baja y Media Tensión y Pliegos de Tarifas de la empresa suministradora (p. ej. ANDE), el REBT e ITC-BT o normas NCH— junto con las normas técnicas <strong>IEC 60364</strong> (seguridad en edificios), <strong>IEC 60909</strong> (cálculo de cortocircuitos) e <strong>IEC 60947</strong> (aparamenta de maniobra y protección).
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag tag-positive">Seguridad de Personas y Bienes</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-sm) 0;">Protección integral, tierras y empalmes</h3>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+            Se exige protección contra <strong>contactos directos</strong> (aislamiento, envolventes y cubiertas) e <strong>indirectos</strong> (puesta a tierra de masas metálicas con barras de cobre o Copperweld, sistema equipotencial principal y diferenciales de <strong>30 mA</strong>). Todos los conductores de un circuito deben compartir el mismo tubo en tramos continuos, quedando prohibidos los empalmes intermedios fuera de cajas de conexión.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag tag-secondary">Calidad y Tarificación</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-sm) 0;">Factor de potencia y límites de armónicos</h3>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+            Los pliegos tarifarios penalizan el bajo factor de potencia (<span class="mono">cos φ</span>), mitigado mediante compensación reactiva fija en transformadores (~5 % de su potencia) o en motores (~25 % de sus kW). Asimismo, las normas <strong>IEC 61000-2-2 / 2-4</strong> y <strong>EN 50160</strong> regulan perturbaciones y distorsión armónica, considerándose aceptables niveles <span class="mono">THDᵢ &lt; 10 %</span> y <span class="mono">THDᵤ &lt; 5 %</span>.
+          </p>
+        </article>
+      </div>
+
+      <!-- GRÁFICO CHART.JS + MATRIZ DE VERIFICACIONES -->
+      <div class="split-layout-even">
+        <div class="figure-card">
+          <div class="figure-card-label">Calidad de Suministro · IEC 61000 / EN 50160</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-xs) 0 var(--space-xs) 0;">Reducción de vida útil por distorsión armónica en tensión (~10 %)</h3>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:0 0 var(--space-md) 0;">
+            Porcentaje estimado de acortamiento de la vida útil nominal cuando la distorsión armónica de la tensión de alimentación alcanza el 10 %, exigiendo sobredimensionamiento si no se filtra.
+          </p>
+          <div class="chart-wrap">
+            <canvas id="harmonicsChart" aria-label="Gráfico de reducción de vida útil de equipos por armónicos"></canvas>
+          </div>
+          <p style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); margin:var(--space-sm) 0 0 0;">
+            Fuente: Guía de diseño de instalaciones eléctricas (Schneider Electric, Cap. M).
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <div class="figure-card-label">Control Reglamentario</div>
+              <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-xs) 0 0 0;">Pruebas iniciales e inspecciones periódicas</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Filtrar tipo de verificación">
+              <button type="button" class="btn btn-tab is-active" id="btn-verif-inicial" aria-pressed="true" onclick="selectVerifTab('inicial')">Prueba inicial</button>
+              <button type="button" class="btn btn-tab" id="btn-verif-periodica" aria-pressed="false" onclick="selectVerifTab('periodica')">Periódicas</button>
+            </div>
+          </div>
+
+          <div id="verif-content">
+            <table aria-label="Verificaciones reglamentarias">
+              <thead>
+                <tr>
+                  <th>Ensayo / Parámetro</th>
+                  <th>Criterio Exigido</th>
+                </tr>
+              </thead>
+              <tbody id="verif-tbody">
+                <tr>
+                  <td><strong>Aislamiento eléctrico</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Entre fases y tierra en toda la instalación fija</span></td>
+                  <td class="mono">≥ 0,5 MΩ<br><span style="font-size:0.8rem; color:var(--on-surface-variant);">a 500 V CC</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Continuidad PE y equipotencial</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Conductores de protección y partes metálicas</span></td>
+                  <td class="mono">Continuidad 100 %</td>
+                </tr>
+                <tr>
+                  <td><strong>Resistencia de puesta a tierra</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Medida de electrodo respecto a tierra lejana</span></td>
+                  <td class="mono">≤ 20 Ω (sin pararrayos)<br>≤ 5 Ω (con pararrayos)</td>
+                </tr>
+                <tr>
+                  <td><strong>Disparo de diferenciales (DDR)</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Característica intensidad-tiempo e impedancia de bucle</span></td>
+                  <td class="mono">30 mA / Res. ≤ 0,1 Ω</td>
+                </tr>
+                <tr>
+                  <td><strong>Equilibrio y capacidad térmica</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Sección acorde al cortocircuito y reparto de fases</span></td>
+                  <td class="mono">Conforme IEC 60364</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: EQUIPOS DE MEDICIÓN DE CONSUMOS -->
+    <section id="sec-medicion" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Equipos de medición de consumos</span>
+        </div>
+        <span class="dossier-meta">Contadores kWh · Transformadores TI/TT · Centralización</span>
+      </div>
+
+      <h2 class="section-heading">Cómo se registran la energía activa, la demanda máxima y los parámetros de red</h2>
+      <p class="section-subhead">Desde el watthorímetro electromecánico de disco inducido hasta los analizadores digitales con transformadores de medida y comunicación industrial.</p>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            El equipo fundamental de facturación es el <strong>medidor o contador de energía eléctrica (watthorímetro)</strong>, encargado de integrar la potencia activa consumida a lo largo del tiempo en <strong>kilovatios-hora (kWh)</strong>. En los equipos electromecánicos clásicos, una <strong>bobina voltimétrica</strong> conectada en paralelo y una <strong>bobina amperimétrica</strong> conectada en serie generan un campo magnético proporcional al producto <span class="mono">V × I</span> que hace girar un disco de aluminio frenado por un imán permanente. Hoy prevalecen los <strong>medidores electrónicos con microprocesador</strong>, capaces de registrar además la demanda máxima media de kVA en intervalos consecutivos, el factor de potencia, la energía reactiva, capturas de forma de onda y las tasas de distorsión armónica (<span class="mono">THDᵤ</span> y <span class="mono">THDᵢ</span>) mediante buses <strong>Modbus, RS485 o Ethernet</strong>.
+          </p>
+          <p class="prose">
+            Cuando la corriente supera la capacidad de conexión directa o el suministro se contrata en <strong>Media Tensión (MT)</strong>, se recurre a <strong>medición indirecta</strong> en una celda independiente y precintable mediante <strong>3 transformadores de tensión (TT) unipolares</strong> y <strong>3 transformadores de intensidad (TI)</strong> que reducen la corriente del circuito principal a un secundario normalizado de <strong>5 A o 1 A</strong>.
+          </p>
+          <p class="prose">
+            En edificios multifamiliares, los contadores se agrupan en una <strong>centralización de contadores</strong> (o por plantas en edificios de más de 12 niveles) organizada en cuatro unidades funcionales: el <strong>interruptor general de maniobra</strong>, la <strong>unidad de embarrado general y fusibles de seguridad</strong> —donde se reparten las cargas monofásicas de los usuarios entre las tres fases R, S y T para mantener el equilibrio—, la <strong>unidad de medida</strong> con los contadores e interruptores horarios, y el <strong>embarrado de protección</strong> conectado a tierra para las derivaciones individuales.
+          </p>
+        </div>
+
+        <aside class="aside-box" aria-label="Instrumental de verificación en campo">
+          <h3 class="aside-box-title">Instrumental portátil de diagnóstico y recepción</h3>
+          <p style="margin-top:0; font-size:0.9375rem;">Para contrastar tableros y certificar una instalación nueva antes de habilitar el suministro, las reglamentaciones exigen contar con:</p>
+          <ul style="padding-left:1.1rem; margin:0; font-size:0.9375rem; display:grid; gap:var(--space-xs);">
+            <li><strong>Telurómetro:</strong> medición de resistencia de electrodos de tierra.</li>
+            <li><strong>Megóhmetro (medidor de aislamiento):</strong> ensayo dieléctrico a 500 V CC.</li>
+            <li><strong>Pinza amperimétrica / milifugómetro:</strong> medida magnética indirecta sin abrir circuito y corrientes de fuga (resolución ≤ 1 mA).</li>
+            <li><strong>Verificador de diferenciales y bucle:</strong> rampa de disparo (mA / ms) e impedancia de bucle (≤ 0,1 Ω).</li>
+            <li><strong>Analizador de redes y secuenciador:</strong> potencia activa/reactiva, <span class="mono">cos φ</span>, armónicos y secuencia R-S-T.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVO 3A: SELECTOR DE CONEXIÓN DE INSTRUMENTOS -->
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <div class="figure-card-label">Esquema de Conexión</div>
+            <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 0 0;">Topología de conexión según el equipo de medición</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Seleccionar equipo de medición">
+            <button type="button" class="btn btn-tab is-active" id="btn-meter-directo" aria-pressed="true" onclick="selectMeterMode('directo')">Medidor kWh Directo</button>
+            <button type="button" class="btn btn-tab" id="btn-meter-indirecto" aria-pressed="false" onclick="selectMeterMode('indirecto')">Medición Indirecta (TI/TT)</button>
+            <button type="button" class="btn btn-tab" id="btn-meter-pinza" aria-pressed="false" onclick="selectMeterMode('pinza')">Pinza + Voltímetro</button>
+            <button type="button" class="btn btn-tab" id="btn-meter-central" aria-pressed="false" onclick="selectMeterMode('central')">Centralización Trifásica</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="schematic-box">
+            <svg id="svg-meter" viewBox="0 0 640 240" role="img" aria-labelledby="meter-svg-title">
+              <title id="meter-svg-title">Esquema de conexión del equipo de medición seleccionado</title>
+              <rect x="0" y="0" width="640" height="240" fill="var(--surface-container-low)" />
+              <g id="meter-svg-layer"></g>
+            </svg>
+          </div>
+          <div>
+            <span class="tag tag-secondary" id="meter-tag">Conexión BT hasta ~63 A</span>
+            <h4 id="meter-title" style="font-family:var(--font-headline); font-size:1.35rem; margin:var(--space-sm) 0;">Watthorímetro monofásico o trifásico de inserción directa</h4>
+            <p id="meter-desc" style="margin:0 0 var(--space-md) 0; font-size:0.95rem;">
+              La bobina amperimétrica se conecta en serie con el conductor de fase (para registrar toda la corriente de carga) y la bobina voltimétrica en paralelo respecto al neutro. El medidor integra la potencia activa instantánea y entrega la lectura acumulada en kWh.
+            </p>
+            <div class="status-banner" id="meter-note">
+              <strong>Regla de montaje:</strong> Un amperímetro o bobina de corriente conectado en paralelo provocaría un cortocircuito franco; un voltímetro en serie impediría el flujo normal hacia la carga.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 3B: CALCULADORA DE DEMANDA Y SELECCIÓN DE MEDICIÓN -->
+      <div class="figure-card card-wrapper" style="margin-top:var(--space-lg);">
+        <div class="figure-card-label">Cálculo Práctico · Cap. A (Schneider) y Selección de Medición</div>
+        <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 var(--space-md) 0;">Estimador de demanda máxima real (kVA), corriente de diseño y tipo de contador</h3>
+
+        <div class="control-grid" style="margin-bottom:var(--space-lg);">
+          <div class="field-group">
+            <label class="field-label" for="calc-system">Sistema de alimentación</label>
+            <select class="field-select" id="calc-system" onchange="updateDemandCalc()">
+              <option value="mono220">Monofásico 220 V (BT)</option>
+              <option value="tri380" selected>Trifásico 380 V (3×220/380 V)</option>
+              <option value="tri400">Trifásico 400 V (IEC 230/400 V)</option>
+              <option value="mt13800">Media Tensión 13,8 kV</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-kw-num">Potencia instalada (kW)</label>
+            <input type="number" class="field-input" id="calc-kw-num" min="1" max="2000" step="1" value="60" oninput="syncKwFromNumber(this.value)">
+            <input type="range" class="field-range" id="calc-kw-range" min="1" max="500" step="1" value="60" aria-label="Control deslizante de potencia instalada en kW" oninput="syncKwFromSlider(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-ku">Factor utilización (ku)</label>
+            <input type="number" class="field-input" id="calc-ku" min="0.2" max="1" step="0.05" value="0.80" oninput="updateDemandCalc()">
+            <span class="field-hint">Típico motores: 0,75 · alumbrado: 1,00</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-ks">Simultaneidad (ks)</label>
+            <input type="number" class="field-input" id="calc-ks" min="0.2" max="1" step="0.05" value="0.85" oninput="updateDemandCalc()">
+            <span class="field-hint">Cargas no simultáneas: 0,40–0,90</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-cosphi">Factor de potencia (cos φ)</label>
+            <input type="number" class="field-input" id="calc-cosphi" min="0.6" max="1" step="0.01" value="0.90" oninput="updateDemandCalc()">
+            <span class="field-hint">Mínimo regulatorio habitual: ≥ 0,90</span>
+          </div>
+        </div>
+
+        <div class="calc-results-grid" style="margin-bottom:var(--space-md);">
+          <div class="aside-box">
+            <div class="aside-box-title">Demanda Máxima Real</div>
+            <div class="mono" style="font-size:1.75rem; font-weight:600; color:var(--on-surface);" id="out-kva">45,3 kVA</div>
+            <div style="font-size:0.875rem; color:var(--on-surface-variant);" id="out-kw-eff">Potencia activa demandada: 40,8 kW</div>
+          </div>
+          <div class="aside-box">
+            <div class="aside-box-title">Corriente Nominal de Línea</div>
+            <div class="mono" style="font-size:1.75rem; font-weight:600; color:var(--secondary);" id="out-amps">68,9 A</div>
+            <div style="font-size:0.875rem; color:var(--on-surface-variant);" id="out-voltage-info">Tensión de línea: 380 V trifásica</div>
+          </div>
+          <div class="aside-box">
+            <div class="aside-box-title">Modalidad de Medición Sugerida</div>
+            <div class="mono" style="font-size:1.25rem; font-weight:600; color:var(--tertiary);" id="out-meter-type">Indirecta BT con TI (…/5 A)</div>
+            <div style="font-size:0.875rem; color:var(--on-surface-variant);" id="out-meter-note">Supera ~63 A continuos; requiere transformadores de intensidad.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: ELEMENTOS DE LA ACOMETIDA -->
+    <section id="sec-acometida" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Elementos de la acometida e instalación de enlace</span>
+        </div>
+        <span class="dossier-meta">Límite de propiedad · CGP · LGA · DI · DGMP</span>
+      </div>
+
+      <h2 class="section-heading">Siete eslabones conectan la red de distribución pública con los circuitos interiores</h2>
+      <p class="section-subhead">La acometida marca la frontera física y jurídica entre la empresa suministradora y el usuario; cada tramo sucesivo posee reglas propias de protección y trazado.</p>
+
+      <p class="prose">
+        En términos reglamentarios, la <strong>acometida</strong> es la derivación comprendida entre la red de distribución de la empresa eléctrica y la Caja General de Protección (CGP) o punto de entrada al medidor del inmueble. Pertenece a la empresa suministradora y la normativa establece la regla general de <strong>una sola acometida por propiedad</strong> (o una por cada <strong>160 kW o fracción</strong> en suministros de mayor porte). A partir de la CGP comienza la <strong>instalación de enlace</strong> del edificio, que conduce la energía hasta los dispositivos privados de mando y protección del abonado.
+      </p>
+
+      <!-- INTERACTIVO 4: CADENA DE ENLACE INTERACTIVA (7 ESLABONES) -->
+      <div class="figure-card">
+        <div class="figure-card-label">Diagrama Interactivo · Cadena de Suministro e Instalación de Enlace</div>
+        <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 var(--space-md) 0;">Selecciona cada elemento para inspeccionar su función, límite de propiedad y especificaciones</h3>
+
+        <div class="chain-steps" role="tablist" aria-label="Elementos de la instalación de enlace">
+          <button type="button" class="chain-btn is-active" id="chain-btn-1" onclick="selectChainNode(1)">
+            <span class="chain-num">01</span>Red Pública
+          </button>
+          <button type="button" class="chain-btn" id="chain-btn-2" onclick="selectChainNode(2)">
+            <span class="chain-num">02</span>Acometida
+          </button>
+          <button type="button" class="chain-btn" id="chain-btn-3" onclick="selectChainNode(3)">
+            <span class="chain-num">03</span>CGP / Toma
+          </button>
+          <button type="button" class="chain-btn" id="chain-btn-4" onclick="selectChainNode(4)">
+            <span class="chain-num">04</span>Línea Repartidora
+          </button>
+          <button type="button" class="chain-btn" id="chain-btn-5" onclick="selectChainNode(5)">
+            <span class="chain-num">05</span>Contadores
+          </button>
+          <button type="button" class="chain-btn" id="chain-btn-6" onclick="selectChainNode(6)">
+            <span class="chain-num">06</span>Derivación Indiv.
+          </button>
+          <button type="button" class="chain-btn" id="chain-btn-7" onclick="selectChainNode(7)">
+            <span class="chain-num">07</span>Cuadro DGMP
+          </button>
+        </div>
+
+        <div class="schematic-box" style="margin-bottom:var(--space-md);">
+          <svg id="svg-chain" viewBox="0 0 840 210" role="img" aria-labelledby="chain-svg-title">
+            <title id="chain-svg-title">Esquema lineal de los siete elementos de la acometida e instalación de enlace</title>
+            <rect x="0" y="0" width="840" height="210" fill="var(--surface-container-low)" />
+
+            <!-- Boundary zones -->
+            <rect x="14" y="14" width="212" height="182" rx="4" fill="var(--surface-container)" opacity="0.65" />
+            <text x="120" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface-variant)">EMPRESA DISTRIBUIDORA</text>
+
+            <rect x="236" y="14" width="590" height="182" rx="4" fill="var(--background)" stroke="var(--outline-variant)" stroke-dasharray="5 4" />
+            <text x="531" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">PROPIEDAD DEL USUARIO / INSTALACIÓN DE ENLACE E INTERIOR</text>
+
+            <!-- Connection line -->
+            <line x1="60" y1="104" x2="775" y2="104" stroke="var(--outline)" stroke-width="3" />
+
+            <!-- Nodes 1..7 -->
+            <g id="node-g-1" class="chain-node" style="cursor:pointer" onclick="selectChainNode(1)">
+              <rect id="node-rect-1" x="26" y="64" width="84" height="80" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+              <text id="node-num-1" x="68" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--primary-container)">01</text>
+              <text id="node-lbl-1" x="68" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">Red</text>
+              <text id="node-sub-1" x="68" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-primary)">Pública BT/MT</text>
+            </g>
+
+            <g id="node-g-2" class="chain-node" style="cursor:pointer" onclick="selectChainNode(2)">
+              <rect id="node-rect-2" x="132" y="64" width="84" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="node-num-2" x="174" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">02</text>
+              <text id="node-lbl-2" x="174" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Acometida</text>
+              <text id="node-sub-2" x="174" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Aérea / Subt.</text>
+            </g>
+
+            <g id="node-g-3" class="chain-node" style="cursor:pointer" onclick="selectChainNode(3)">
+              <rect id="node-rect-3" x="246" y="64" width="86" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="node-num-3" x="289" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">03</text>
+              <text id="node-lbl-3" x="289" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">CGP</text>
+              <text id="node-sub-3" x="289" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Fusibles prot.</text>
+            </g>
+
+            <g id="node-g-4" class="chain-node" style="cursor:pointer" onclick="selectChainNode(4)">
+              <rect id="node-rect-4" x="354" y="64" width="90" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="node-num-4" x="399" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">04</text>
+              <text id="node-lbl-4" x="399" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">LGA</text>
+              <text id="node-sub-4" x="399" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Línea repart.</text>
+            </g>
+
+            <g id="node-g-5" class="chain-node" style="cursor:pointer" onclick="selectChainNode(5)">
+              <rect id="node-rect-5" x="466" y="64" width="94" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="node-num-5" x="513" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">05</text>
+              <text id="node-lbl-5" x="513" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Contadores</text>
+              <text id="node-sub-5" x="513" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Nicho / Central</text>
+            </g>
+
+            <g id="node-g-6" class="chain-node" style="cursor:pointer" onclick="selectChainNode(6)">
+              <rect id="node-rect-6" x="582" y="64" width="94" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="node-num-6" x="629" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">06</text>
+              <text id="node-lbl-6" x="629" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Derivación</text>
+              <text id="node-sub-6" x="629" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Individual (DI)</text>
+            </g>
+
+            <g id="node-g-7" class="chain-node" style="cursor:pointer" onclick="selectChainNode(7)">
+              <rect id="node-rect-7" x="698" y="64" width="114" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="node-num-7" x="755" y="88" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">07</text>
+              <text id="node-lbl-7" x="755" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Cuadro DGMP</text>
+              <text id="node-sub-7" x="755" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">ICP · IGA · ID · PIA</text>
+            </g>
+
+            <!-- Earth bar indicator under 05 and 07 -->
+            <line x1="513" y1="144" x2="513" y2="178" stroke="var(--wire-pe-green)" stroke-width="2" stroke-dasharray="4 2" />
+            <line x1="755" y1="144" x2="755" y2="178" stroke="var(--wire-pe-green)" stroke-width="2" stroke-dasharray="4 2" />
+            <line x1="513" y1="178" x2="755" y2="178" stroke="var(--wire-pe-green)" stroke-width="2" />
+            <text x="634" y="172" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--positive)">CONDUCTOR DE PROTECCIÓN Y TOMA DE TIERRA DEL EDIFICIO</text>
+          </svg>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+              <span class="dossier-pill" id="chain-detail-num">Elemento 01</span>
+              <span class="tag tag-secondary" id="chain-detail-owner">Propiedad: Empresa Distribuidora</span>
+            </div>
+            <h4 id="chain-detail-title" style="font-family:var(--font-headline); font-size:1.4rem; margin:var(--space-xs) 0;">Red de distribución pública (BT / MT)</h4>
+            <p id="chain-detail-desc" style="margin:0; font-size:0.95rem;">
+              Conjunto de líneas aéreas o subterráneas, aisladores, apoyos, canalizaciones y centros de transformación MT/BT desde los cuales se deriva la energía eléctrica hacia los consumidores en su zona de servicio.
+            </p>
+          </div>
+          <div class="aside-box">
+            <div class="aside-box-title">Especificación y requisito técnico</div>
+            <p id="chain-detail-spec" style="margin:0; font-size:0.9375rem;">
+              En redes europeas y urbanas un centro de transformación MT/BT atiende típicamente un radio de 300 m en baja tensión. En acometidas unifamiliares el servicio llega en monofásica (fase + neutro) o trifásica según la potencia contratada.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <details class="inline-detail">
+        <summary>Comparativa técnica: acometida aérea vs. acometida subterránea y cuadro interior básico</summary>
+        <div class="table-wrap" style="margin-top:var(--space-sm);">
+          <table aria-label="Comparativa de acometidas">
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th>Acometida Aérea</th>
+                <th>Acometida Subterránea</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Trazado y soporte</strong></td>
+                <td>Desde poste con cable trenzado o línea abierta hasta ménsula, gancho o mástil de entrada en fachada.</td>
+                <td>Desde red o cámara subterránea en ducto o zanja protegida hasta caja o nicho exterior.</td>
+              </tr>
+              <tr>
+                <td><strong>Costo y obra civil</strong></td>
+                <td>Menor costo inicial; requiere estudio previo de fachada para resguardar conductores.</td>
+                <td>Mayor costo por excavación, arena cribada, protección mecánica, cinta señalizadora y reposición.</td>
+              </tr>
+              <tr>
+                <td><strong>Cuadro interior típico (BT)</strong></td>
+                <td colspan="2">
+                  Tras la derivación individual: <strong>ICP</strong> (Interruptor de Control de Potencia según potencia contratada), <strong>IGA</strong> (Interruptor General Automático, p. ej. 25–40 A), protección contra sobretensiones, <strong>ID</strong> (Diferencial 40 A / 30 mA) y <strong>PIAs</strong> por circuito independiente (10 A iluminación <span class="mono">1,5 mm²</span>; 16 A tomas <span class="mono">2,5 mm²</span>; 20–25 A cargas mayores).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECCIÓN 05: PROCEDIMIENTO PARA OBTENER EL SUMINISTRO -->
+    <section id="sec-procedimiento" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Procedimiento para obtener el suministro</span>
+        </div>
+        <span class="dossier-meta">SAEE · Proyecto/MTD · Pruebas · Habilitación</span>
+      </div>
+
+      <h2 class="section-heading">Cinco etapas legales y técnicas separan el diseño del proyecto de la energización del medidor</h2>
+      <p class="section-subhead">Tanto para una vivienda en Baja Tensión como para una planta industrial en Media Tensión, la habilitación exige respaldo documental, obra certificada y verificación en sitio.</p>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+        <table aria-label="Etapas del procedimiento para obtener el suministro eléctrico">
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th>Gestión y Documentación</th>
+              <th>Responsable / Entidad</th>
+              <th>Condición de Aprobación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="index-num">01</span><br><strong>Diseño y Cálculo</strong></td>
+              <td>Determinar potencia instalada y demanda máxima real (<span class="mono">ku, ks</span>), categoría tarifaria (Residencial, Industrial, Otros, Gubernamental o Diferencial) y elaborar Memoria Técnica de Diseño (MTD) o Proyecto Eléctrico visado.</td>
+              <td>Ingeniero / Técnico electricista autorizado y Colegio Profesional</td>
+              <td>Esquema unifilar, secciones y protecciones conformes a normas BT/MT.</td>
+            </tr>
+            <tr>
+              <td><span class="index-num">02</span><br><strong>Solicitud SAEE</strong></td>
+              <td>Presentar formulario de Solicitud de Abastecimiento de Energía Eléctrica (SAEE) y ubicación del nicho o Puesto de Medición/Entrega sobre el lindero con la calle pública.</td>
+              <td>Titular / Abonado ante la Empresa Suministradora</td>
+              <td>En MT o centros de transformación, carta de factibilidad y conformidad de conexión.</td>
+            </tr>
+            <tr>
+              <td><span class="index-num">03</span><br><strong>Obra Civil y Montaje</strong></td>
+              <td>Ejecutar nicho de medición normalizado (o cabina MT), ductos, puesta a tierra, tablero principal y circuitos interiores con materiales certificados y marcados.</td>
+              <td>Instalador autorizado</td>
+              <td>Acceso directo desde la vía pública al medidor y CGP; prohibido empalmes ocultos.</td>
+            </tr>
+            <tr>
+              <td><span class="index-num">04</span><br><strong>Verificaciones y Certificado</strong></td>
+              <td>Medir aislamiento (<span class="mono">≥ 0,5 MΩ</span>), resistencia de tierra (<span class="mono">≤ 20 Ω / 5 Ω</span>), fugas, continuidad y disparo DDR; emitir Certificado de Instalación (5 copias) y Manual de Uso y Mantenimiento.</td>
+              <td>Instalador autorizado / Administración u OCA (ENICRE)</td>
+              <td>Valores dentro de tolerancia normativa; documentación diligenciada.</td>
+            </tr>
+            <tr>
+              <td><span class="index-num">05</span><br><strong>Inspección y Conexión</strong></td>
+              <td>La distribuidora verifica aislamiento y fugas, instala y precinta el contador (o equipo TT/TI en celda MT), suscribe el contrato de suministro y conecta el servicio.</td>
+              <td>Empresa Suministradora</td>
+              <td>Si el aislamiento es inferior o la fuga supera el límite, la distribuidora no conecta.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVO 5: LISTA DE VERIFICACIÓN PERSISTENTE DEL EXPEDIENTE -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <div class="figure-card-label">Lista de Control del Expediente · Guardado Automático</div>
+            <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 0 0;">Control de requisitos previos a la solicitud y puesta en servicio</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Tipo de suministro para la lista de control">
+            <button type="button" class="btn btn-tab is-active" id="btn-proc-bt" aria-pressed="true" onclick="setProcMode('BT')">Suministro Baja Tensión (BT)</button>
+            <button type="button" class="btn btn-tab" id="btn-proc-mt" aria-pressed="false" onclick="setProcMode('MT')">Suministro Media Tensión (MT)</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-sm);">
+          <span class="mono" style="font-size:0.9375rem; font-weight:600;" id="proc-progress-text">0 de 6 requisitos verificados (0 %)</span>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-export-checklist" onclick="exportChecklist()">
+              <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i> Exportar resumen (.txt)
+            </button>
+            <button type="button" class="btn" id="btn-reset-checklist" onclick="resetChecklist(this)">Reiniciar lista</button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true" style="margin-bottom:var(--space-md);">
+          <div class="progress-fill" id="proc-progress-bar"></div>
+        </div>
+
+        <div id="proc-status-banner" class="status-banner" style="margin-bottom:var(--space-md);">
+          Marca cada hito técnico y administrativo a medida que se completa el expediente de suministro. Tu avance se guarda automáticamente.
+        </div>
+
+        <div id="proc-checklist-container" style="border:var(--card-border); border-radius:var(--rounded); overflow:hidden;">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FUENTES DE REFERENCIA -->
+    <footer class="footer-note reveal-section">
+      <strong>Fuentes técnicas de referencia:</strong>
+      Guía de diseño de instalaciones eléctricas 10 (Schneider Electric) · Manual técnico de instalaciones eléctricas (ABB) · Manual de baja tensión (Siemens) · Manual electrotécnico Telesquemario (Telemecanique) · Reglamento para Instalaciones Eléctricas de Baja Tensión, Reglamento de Media Tensión y Pliego de Tarifas N° 21 (ANDE, Paraguay) · Electrotecnia / Electricidad Básica (SENATI) · Guía básica de electricidad y manual de instalaciones domiciliarias · Instalaciones eléctricas en edificios (M.A.R. Pozueta / REBT) · Curso Virtual de Electricidad Industrial (CEDECO) · Instalación de sistemas de control eléctrico industrial (Inacap / NCH 4/2003).
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* --- Helpers de tokens CSS --- */
+    function getToken(name, fallback) {
+      var val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    /* --- Datos 01: Regímenes de Neutro --- */
+    const earthingData = {
+      TT: {
+        badge: `Uso general en BT pública`,
+        letters: `T = Neutro a tierra · T = Masas a tierra local`,
+        title: `Esquema TT: Tierras independientes de fuente y receptor`,
+        desc: `El punto neutro del transformador se conecta a tierra de servicio (Rn) y todas las masas metálicas de la instalación del usuario se conectan a una toma de tierra propia (Ra), sin enlace conductor directo entre ambas.`,
+        rule: `Debido a que la corriente de defecto circula por el terreno y queda limitada por las resistencias de contacto, la protección por sobreintensidad no es fiable: resulta obligatorio instalar dispositivos de corriente diferencial residual (DDR, típicamente 30 mA en viviendas).`,
+        nLabel: `N (Neutro distribuido)`,
+        peOpacity: `0.15`,
+        itImpOpacity: `0`,
+        localEarthOpacity: `1`,
+        tnBridgeOpacity: `0`,
+        tncBridgeOpacity: `0`,
+        protTitle: `DDR 30/300 mA`,
+        protSub: `OBLIGATORIO`
+      },
+      TNC: {
+        badge: `Redes industriales / ≥ 10 mm²`,
+        letters: `T = Neutro a tierra · N = Al neutro · C = Combinado PEN`,
+        title: `Esquema TN-C: Neutro y protección combinados en conductor PEN`,
+        desc: `El mismo conductor denominado PEN cumple simultáneamente las funciones de neutro y de conductor de protección. Todas las masas accesibles se conectan al conductor PEN.`,
+        rule: `Prohibido para secciones inferiores a 10 mm² y para equipos portátiles. Exige un entorno equipotencial eficaz con electrodos repartidos regularmente, ya que el PEN conduce desequilibrios de fase y corrientes armónicas de tercer orden.`,
+        nLabel: `PEN (Neutro + Protección ≥ 10 mm²)`,
+        peOpacity: `0.15`,
+        itImpOpacity: `0`,
+        localEarthOpacity: `0.25`,
+        tnBridgeOpacity: `0`,
+        tncBridgeOpacity: `1`,
+        protTitle: `MAGNETOTÉRMICO`,
+        protSub: `CORTOCIRCUITO`
+      },
+      TNS: {
+        badge: `Aguas abajo o secciones < 10 mm²`,
+        letters: `T = Neutro a tierra · N = Al neutro · S = Separados`,
+        title: `Esquema TN-S: Conductores neutro (N) y protección (PE) separados`,
+        desc: `El neutro y el conductor de protección parten desde la puesta a tierra del transformador (o desde el punto de separación tras un TN-C) por conductores físicamente independientes hasta las masas del usuario.`,
+        rule: `La protección contra contactos indirectos queda garantizada por interruptores automáticos o fusibles ante falla fase-masa (que se convierte en cortocircuito franco), pudiendo complementarse con diferenciales en circuitos finales.`,
+        nLabel: `N (Neutro exclusivo)`,
+        peOpacity: `1`,
+        itImpOpacity: `0`,
+        localEarthOpacity: `0.25`,
+        tnBridgeOpacity: `1`,
+        tncBridgeOpacity: `0`,
+        protTitle: `DISYUNTOR / FUS.`,
+        protSub: `SOBRECORRIENTE`
+      },
+      IT: {
+        badge: `Continuidad crítica (hospitales / industria)`,
+        letters: `I = Neutro aislado o impedante · T = Masas a tierra`,
+        title: `Esquema IT: Neutro aislado o conectado mediante alta impedancia`,
+        desc: `No existe conexión directa del neutro a tierra en la fuente (se deja aislado o a través de una impedancia Z), mientras las masas de los receptores están puestas a tierra localmente.`,
+        rule: `Ante un primer defecto a masa la corriente es mínima y no interrumpe el suministro, pero un controlador permanente de aislamiento (Vigilohm) debe señalizar la falla para corregirla antes de que ocurra un segundo defecto que exigiría apertura inmediata mediante DDR o magnetotérmico.`,
+        nLabel: `N (No recomendado distribuir)`,
+        peOpacity: `0.15`,
+        itImpOpacity: `1`,
+        localEarthOpacity: `1`,
+        tnBridgeOpacity: `0`,
+        tncBridgeOpacity: `0`,
+        protTitle: `VIGILOHM + DDR`,
+        protSub: `2.º DEFECTO`
+      }
+    };
+
+    function selectEarthingScheme(key) {
+      const data = earthingData[key];
+      if (!data) return;
+      ['TT', 'TNC', 'TNS', 'IT'].forEach(function(k) {
+        const btn = document.getElementById('btn-scheme-' + k);
+        if (btn) {
+          const active = k === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+
+      const badge = document.getElementById('earthing-badge');
+      const letters = document.getElementById('earthing-letters');
+      const title = document.getElementById('earthing-title');
+      const desc = document.getElementById('earthing-desc');
+      const rule = document.getElementById('earthing-rule');
+      if (badge) badge.textContent = data.badge;
+      if (letters) letters.textContent = data.letters;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (rule) rule.innerHTML = data.rule;
+
+      const nLbl = document.getElementById('svg-n-label');
+      const peLine = document.getElementById('svg-pe-line');
+      const peLbl = document.getElementById('svg-pe-label');
+      const itImp = document.getElementById('svg-it-imp');
+      const itImpTxt = document.getElementById('svg-it-imp-txt');
+      const localLine = document.getElementById('svg-local-earth-line');
+      const localGrp = document.getElementById('svg-local-ground-group');
+      const tnBridge = document.getElementById('svg-tn-bridge');
+      const tncBridge = document.getElementById('svg-tnc-bridge');
+      const protTitle = document.getElementById('svg-prot-title');
+      const protSub = document.getElementById('svg-prot-sub');
+
+      if (nLbl) nLbl.textContent = data.nLabel;
+      if (peLine) peLine.setAttribute('opacity', data.peOpacity);
+      if (peLbl) peLbl.setAttribute('opacity', data.peOpacity);
+      if (itImp) itImp.setAttribute('opacity', data.itImpOpacity);
+      if (itImpTxt) itImpTxt.setAttribute('opacity', data.itImpOpacity);
+      if (localLine) localLine.setAttribute('opacity', data.localEarthOpacity);
+      if (localGrp) localGrp.setAttribute('opacity', data.localEarthOpacity);
+      if (tnBridge) tnBridge.setAttribute('opacity', data.tnBridgeOpacity);
+      if (tncBridge) tncBridge.setAttribute('opacity', data.tncBridgeOpacity);
+      if (protTitle) protTitle.textContent = data.protTitle;
+      if (protSub) protSub.textContent = data.protSub;
+    }
+
+    /* --- Datos 02: Verificaciones Iniciales vs Periódicas --- */
+    function selectVerifTab(mode) {
+      const btnIni = document.getElementById('btn-verif-inicial');
+      const btnPer = document.getElementById('btn-verif-periodica');
+      if (btnIni) {
+        btnIni.classList.toggle('is-active', mode === 'inicial');
+        btnIni.setAttribute('aria-pressed', mode === 'inicial' ? 'true' : 'false');
+      }
+      if (btnPer) {
+        btnPer.classList.toggle('is-active', mode === 'periodica');
+        btnPer.setAttribute('aria-pressed', mode === 'periodica' ? 'true' : 'false');
+      }
+      const tbody = document.getElementById('verif-tbody');
+      if (!tbody) return;
+      if (mode === 'inicial') {
+        tbody.innerHTML = `
+          <tr>
+            <td><strong>Aislamiento eléctrico</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Entre fases y tierra en toda la instalación fija</span></td>
+            <td class="mono">≥ 0,5 MΩ<br><span style="font-size:0.8rem; color:var(--on-surface-variant);">a 500 V CC</span></td>
+          </tr>
+          <tr>
+            <td><strong>Continuidad PE y equipotencial</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Conductores de protección y partes metálicas</span></td>
+            <td class="mono">Continuidad 100 %</td>
+          </tr>
+          <tr>
+            <td><strong>Resistencia de puesta a tierra</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Medida de electrodo respecto a tierra lejana</span></td>
+            <td class="mono">≤ 20 Ω (sin pararrayos)<br>≤ 5 Ω (con pararrayos)</td>
+          </tr>
+          <tr>
+            <td><strong>Disparo de diferenciales (DDR)</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Característica intensidad-tiempo e impedancia de bucle</span></td>
+            <td class="mono">30 mA / Res. ≤ 0,1 Ω</td>
+          </tr>
+          <tr>
+            <td><strong>Equilibrio y capacidad térmica</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Sección acorde al cortocircuito y reparto de fases</span></td>
+            <td class="mono">Conforme IEC 60364</td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = `
+          <tr>
+            <td><strong>Locales con riesgo de incendio o explosión</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Clase 1 (excepto garajes &lt; 25 plazas)</span></td>
+            <td class="mono">Cada 5 años<br><span style="font-size:0.8rem; color:var(--on-surface-variant);">Inspección OCA</span></td>
+          </tr>
+          <tr>
+            <td><strong>Locales mojados y piscinas</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Mojados &gt; 25 kW; piscinas &gt; 10 kW</span></td>
+            <td class="mono">Cada 5 años</td>
+          </tr>
+          <tr>
+            <td><strong>Quirófanos y salas de intervención</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Seguridad hospitalaria crítica (esquema IT)</span></td>
+            <td class="mono">Cada 5 años</td>
+          </tr>
+          <tr>
+            <td><strong>Alumbrado exterior</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Potencia instalada superior a 5 kW</span></td>
+            <td class="mono">Cada 5 años</td>
+          </tr>
+          <tr>
+            <td><strong>Zonas comunes de edificios de viviendas</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Potencia total instalada superior a 100 kW</span></td>
+            <td class="mono">Cada 10 años</td>
+          </tr>
+        `;
+      }
+    }
+
+    /* --- Datos 03: Modos de Medición SVG --- */
+    const meterModes = {
+      directo: {
+        tag: `Conexión BT hasta ~63 A`,
+        title: `Watthorímetro monofásico o trifásico de inserción directa`,
+        desc: `La bobina amperimétrica se conecta en serie con el conductor de fase (para registrar toda la corriente de carga) y la bobina voltimétrica en paralelo respecto al neutro. El medidor integra la potencia activa instantánea y entrega la lectura acumulada en kWh.`,
+        note: `<strong>Regla de montaje:</strong> Un amperímetro o bobina de corriente conectado en paralelo provocaría un cortocircuito franco; un voltímetro en serie impediría el flujo normal hacia la carga.`,
+        svg: `
+          <line x1="40" y1="68" x2="580" y2="68" stroke="var(--wire-phase-1)" stroke-width="3" />
+          <line x1="40" y1="168" x2="580" y2="168" stroke="var(--wire-neutral)" stroke-width="3" />
+          <text x="52" y="56" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">FASE (L)</text>
+          <text x="52" y="156" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--wire-neutral)">NEUTRO (N)</text>
+          <rect x="200" y="34" width="180" height="162" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="290" y="54" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">MEDIDOR kWh</text>
+          <rect x="224" y="60" width="132" height="24" rx="2" fill="var(--primary-container)" />
+          <text x="290" y="76" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)">Bobina Serie (I)</text>
+          <line x1="290" y1="84" x2="290" y2="168" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3" />
+          <rect x="224" y="116" width="132" height="26" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="290" y="133" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">Bobina Paralelo (V)</text>
+          <rect x="470" y="88" width="110" height="60" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="525" y="122" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">CARGA</text>
+        `
+      },
+      indirecto: {
+        tag: `Altas corrientes BT y Media Tensión`,
+        title: `Medición indirecta con transformadores de intensidad (TI) y tensión (TT)`,
+        desc: `En Media Tensión (clientes cualificados o grandes demandas) se utiliza una celda independiente precintable con 3 TT unipolares y 3 TI. Los transformadores reducen la corriente primaria a un secundario normalizado de 5 A o 1 A para alimentar con seguridad el medidor o analizador PowerLogic.`,
+        note: `<strong>Seguridad en TI:</strong> El circuito secundario de un transformador de intensidad nunca debe quedar abierto mientras circula corriente por el primario, para evitar sobretensiones peligrosas.`,
+        svg: `
+          <line x1="36" y1="62" x2="600" y2="62" stroke="var(--wire-phase-1)" stroke-width="3.5" />
+          <line x1="36" y1="84" x2="600" y2="84" stroke="var(--wire-phase-2)" stroke-width="3.5" />
+          <line x1="36" y1="106" x2="600" y2="106" stroke="var(--wire-phase-3)" stroke-width="3.5" />
+          <text x="44" y="48" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">BARRAS PRIMARIAS MT / ALTA CORRIENTE (R-S-T)</text>
+          <ellipse cx="190" cy="84" rx="14" ry="34" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+          <text x="190" y="136" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--secondary)">3 × TI (.../5 A)</text>
+          <rect x="290" y="114" width="70" height="32" rx="3" fill="var(--chip-bg)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <text x="325" y="134" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">3 × TT</text>
+          <line x1="190" y1="142" x2="190" y2="188" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="190" y1="188" x2="410" y2="188" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="325" y1="146" x2="325" y2="174" stroke="var(--tertiary)" stroke-width="2" />
+          <line x1="325" y1="174" x2="410" y2="174" stroke="var(--tertiary)" stroke-width="2" />
+          <rect x="410" y="140" width="184" height="72" rx="5" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="502" y="166" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">CELDA DE MEDIDA</text>
+          <text x="502" y="184" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">Precintable · kWh / kVA</text>
+          <text x="502" y="200" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Modbus / RS485 / Ethernet</text>
+        `
+      },
+      pinza: {
+        tag: `Diagnóstico de Campo`,
+        title: `Pinza amperimétrica (gancho) y voltímetro en paralelo`,
+        desc: `La pinza amperimétrica abraza con sus tenazas un único conductor activo para medir intensidad por inducción magnética sin interrumpir el servicio ni abrir empalmes. Simultáneamente, el voltímetro se conecta en paralelo sobre las bornas para verificar tensión nominal y caída de tensión.`,
+        note: `<strong>Error frecuente:</strong> Si la pinza abraza juntos fase y neutro, los campos magnéticos opuestos se anulan y la lectura marcará cero (salvo que exista una corriente de fuga a tierra).`,
+        svg: `
+          <line x1="40" y1="74" x2="560" y2="74" stroke="var(--wire-phase-1)" stroke-width="3" />
+          <line x1="40" y1="168" x2="560" y2="168" stroke="var(--wire-neutral)" stroke-width="3" />
+          <circle cx="210" cy="74" r="24" fill="none" stroke="var(--secondary)" stroke-width="4" />
+          <rect x="174" y="102" width="72" height="44" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="210" y="122" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)">PINZA (A)</text>
+          <text x="210" y="136" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-primary-container)">Un solo hilo</text>
+          <line x1="380" y1="74" x2="380" y2="168" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="380" cy="121" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+          <text x="380" y="126" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--secondary)">V</text>
+          <text x="380" y="192" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Voltímetro en paralelo</text>
+          <rect x="490" y="90" width="96" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="538" y="125" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">CARGA</text>
+        `
+      },
+      central: {
+        tag: `Edificios Multiusuario`,
+        title: `Centralización de contadores y reparto equilibrado de fases`,
+        desc: `La Línea Repartidora llega al cuarto de contadores en trifásica (R-S-T-N). En la unidad de embarrado general y fusibles de seguridad se realiza la conversión a monofásica, repartiendo cada vivienda entre las tres fases para equilibrar el consumo del edificio.`,
+        note: `<strong>Protección y acceso:</strong> Cada medidor cuenta con su propio fusible de seguridad y alimenta la Derivación Individual hacia el ICP y cuadro interior del abonado.`,
+        svg: `
+          <rect x="26" y="34" width="110" height="172" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="81" y="56" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--secondary)">EMBARRADO</text>
+          <line x1="44" y1="80" x2="118" y2="80" stroke="var(--wire-phase-1)" stroke-width="3" />
+          <line x1="44" y1="106" x2="118" y2="106" stroke="var(--wire-phase-2)" stroke-width="3" />
+          <line x1="44" y1="132" x2="118" y2="132" stroke="var(--wire-phase-3)" stroke-width="3" />
+          <line x1="44" y1="158" x2="118" y2="158" stroke="var(--wire-neutral)" stroke-width="3" />
+          <text x="36" y="84" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface)">R</text>
+          <text x="36" y="110" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface)">S</text>
+          <text x="36" y="136" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface)">T</text>
+          <text x="36" y="162" font-family="Geist Mono, monospace" font-size="9" fill="var(--wire-neutral)">N</text>
+
+          <!-- Fusibles + Medidores -->
+          <line x1="118" y1="80" x2="290" y2="54" stroke="var(--wire-phase-1)" stroke-width="2" />
+          <line x1="118" y1="106" x2="290" y2="112" stroke="var(--wire-phase-2)" stroke-width="2" />
+          <line x1="118" y1="132" x2="290" y2="170" stroke="var(--wire-phase-3)" stroke-width="2" />
+          <rect x="190" y="54" width="38" height="16" rx="2" fill="var(--chip-bg)" stroke="var(--tertiary)" />
+          <text x="209" y="65" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="700" fill="var(--tertiary)">FUS</text>
+          <rect x="190" y="102" width="38" height="16" rx="2" fill="var(--chip-bg)" stroke="var(--tertiary)" />
+          <text x="209" y="113" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="700" fill="var(--tertiary)">FUS</text>
+          <rect x="190" y="150" width="38" height="16" rx="2" fill="var(--chip-bg)" stroke="var(--tertiary)" />
+          <text x="209" y="161" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" font-weight="700" fill="var(--tertiary)">FUS</text>
+
+          <rect x="290" y="34" width="136" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="358" y="60" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">MEDIDOR 1 (R+N)</text>
+          <rect x="290" y="92" width="136" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="358" y="118" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">MEDIDOR 2 (S+N)</text>
+          <rect x="290" y="150" width="136" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="358" y="176" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">MEDIDOR 3 (T+N)</text>
+
+          <line x1="426" y1="56" x2="590" y2="56" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="426" y1="114" x2="590" y2="114" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="426" y1="172" x2="590" y2="172" stroke="var(--secondary)" stroke-width="2" />
+          <text x="508" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">DI Dpto. 101</text>
+          <text x="508" y="106" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">DI Dpto. 102</text>
+          <text x="508" y="164" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">DI Dpto. 103</text>
+        `
+      }
+    };
+
+    function selectMeterMode(mode) {
+      const m = meterModes[mode];
+      if (!m) return;
+      ['directo', 'indirecto', 'pinza', 'central'].forEach(function(k) {
+        const btn = document.getElementById('btn-meter-' + k);
+        if (btn) {
+          const active = k === mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+      const tag = document.getElementById('meter-tag');
+      const title = document.getElementById('meter-title');
+      const desc = document.getElementById('meter-desc');
+      const note = document.getElementById('meter-note');
+      const layer = document.getElementById('meter-svg-layer');
+      if (tag) tag.textContent = m.tag;
+      if (title) title.textContent = m.title;
+      if (desc) desc.textContent = m.desc;
+      if (note) note.innerHTML = m.note;
+      if (layer) layer.innerHTML = m.svg;
+    }
+
+    /* --- Datos 03B: Calculadora de Demanda --- */
+    function syncKwFromSlider(val) {
+      const numEl = document.getElementById('calc-kw-num');
+      if (numEl) numEl.value = val;
+      updateDemandCalc();
+    }
+    function syncKwFromNumber(val) {
+      const rangeEl = document.getElementById('calc-kw-range');
+      if (rangeEl) {
+        const clamped = Math.max(1, Math.min(500, parseFloat(val) || 1));
+        rangeEl.value = clamped;
+      }
+      updateDemandCalc();
+    }
+    function updateDemandCalc() {
+      const sysEl = document.getElementById('calc-system');
+      const kwEl = document.getElementById('calc-kw-num');
+      const kuEl = document.getElementById('calc-ku');
+      const ksEl = document.getElementById('calc-ks');
+      const cosEl = document.getElementById('calc-cosphi');
+      if (!sysEl || !kwEl || !kuEl || !ksEl || !cosEl) return;
+
+      const sys = sysEl.value;
+      const kw = Math.max(0.5, Math.min(2000, parseFloat(kwEl.value) || 60));
+      const ku = Math.max(0.1, Math.min(1, parseFloat(kuEl.value) || 0.8));
+      const ks = Math.max(0.1, Math.min(1, parseFloat(ksEl.value) || 0.85));
+      const cosphi = Math.max(0.5, Math.min(1, parseFloat(cosEl.value) || 0.9));
+
+      const pEff = kw * ku * ks;
+      const sKva = pEff / cosphi;
+
+      let voltage = 380;
+      let isThree = true;
+      let vInfo = `Tensión de línea: 380 V trifásica`;
+      if (sys === 'mono220') {
+        voltage = 220;
+        isThree = false;
+        vInfo = `Tensión: 220 V monofásica (F + N)`;
+      } else if (sys === 'tri400') {
+        voltage = 400;
+        vInfo = `Tensión de línea: 400 V trifásica (IEC)`;
+      } else if (sys === 'mt13800') {
+        voltage = 13800;
+        vInfo = `Tensión de línea: 13,8 kV Media Tensión`;
+      }
+
+      const amps = isThree
+        ? (sKva * 1000) / (Math.sqrt(3) * voltage)
+        : (sKva * 1000) / voltage;
+
+      let meterType = `Medición directa BT`;
+      let meterNote = `Corriente admisible en contador directo monofásico o trifásico.`;
+      if (sys === 'mt13800') {
+        meterType = `Indirecta MT (3×TT + 3×TI)`;
+        meterNote = `Celda de medida independiente y precintable en Media Tensión.`;
+      } else if (amps > 63) {
+        meterType = `Indirecta BT con TI (…/5 A)`;
+        meterNote = `Supera ~63 A por fase; requiere transformadores de intensidad.`;
+      } else if (!isThree && amps > 45) {
+        meterType = `Evaluar paso a trifásica`;
+        meterNote = `Demanda monofásica elevada; conviene equilibrar en 3 fases.`;
+      }
+
+      const outKva = document.getElementById('out-kva');
+      const outKwEff = document.getElementById('out-kw-eff');
+      const outAmps = document.getElementById('out-amps');
+      const outVInfo = document.getElementById('out-voltage-info');
+      const outMType = document.getElementById('out-meter-type');
+      const outMNote = document.getElementById('out-meter-note');
+
+      if (outKva) outKva.textContent = sKva.toFixed(1).replace('.', ',') + ' kVA';
+      if (outKwEff) outKwEff.textContent = 'Potencia activa demandada: ' + pEff.toFixed(1).replace('.', ',') + ' kW';
+      if (outAmps) outAmps.textContent = amps.toFixed(1).replace('.', ',') + ' A';
+      if (outVInfo) outVInfo.textContent = vInfo;
+      if (outMType) outMType.textContent = meterType;
+      if (outMNote) outMNote.textContent = meterNote;
+    }
+
+    /* --- Datos 04: Cadena de Enlace (7 eslabones) --- */
+    const chainNodes = {
+      1: {
+        num: `Elemento 01`,
+        owner: `Propiedad: Empresa Distribuidora`,
+        title: `Red de distribución pública (BT / MT)`,
+        desc: `Conjunto de líneas aéreas o subterráneas, aisladores, apoyos, canalizaciones y centros de transformación MT/BT desde los cuales se deriva la energía eléctrica hacia los consumidores en su zona de servicio.`,
+        spec: `En redes urbanas un centro de transformación MT/BT atiende típicamente un radio de ~300 m en baja tensión. En acometidas residenciales el servicio llega en monofásica o trifásica según la potencia contratada.`
+      },
+      2: {
+        num: `Elemento 02`,
+        owner: `Propiedad: Empresa Distribuidora`,
+        title: `Acometida (servicio y entrada)`,
+        desc: `Tramo conductor que une la red de distribución pública con la Caja General de Protección (CGP) o puesto de medición sobre el lindero del predio. Puede tener trazado aéreo, subterráneo o mixto.`,
+        spec: `Por norma general se admite una sola acometida por propiedad (o por cada 160 kW o fracción). En zonas urbanas se tiende a ubicar la envolvente de llegada en un nicho o armario accesible desde la vía pública.`
+      },
+      3: {
+        num: `Elemento 03`,
+        owner: `Límite de Propiedad · Usuario / Comunidad`,
+        title: `Caja General de Protección (CGP) o caja de toma`,
+        desc: `Envolvente aislante y resistente a la intemperie que aloja los fusibles de seguridad encargados de proteger contra cortocircuitos la Línea General de Alimentación del edificio.`,
+        spec: `Debe instalarse en fachada o lindero con acceso directo y permanente desde la vía pública, precintada por la distribuidora o conforme a las especificaciones del reglamento local.`
+      },
+      4: {
+        num: `Elemento 04`,
+        owner: `Propiedad: Usuario / Edificio`,
+        title: `Línea General de Alimentación (LGA / Repartidora)`,
+        desc: `Línea trifásica (3 fases + neutro + protección) que conecta la Caja General de Protección con el recinto o armario de centralización de contadores.`,
+        spec: `Conductores unipolares de Cu o Al con aislamiento XLPE de 0,6/1 kV, no propagadores de incendio y de baja emisión de humos. Sección uniforme sin empalmes intermedios y caída máxima de tensión del 0,5 % cuando los contadores están totalmente centralizados.`
+      },
+      5: {
+        num: `Elemento 05`,
+        owner: `Operación: Distribuidora · Obra civil: Usuario`,
+        title: `Centralización de contadores / Nicho de medición`,
+        desc: `Espacio común (o nicho individual en viviendas unifamiliares) donde se alojan el interruptor general de maniobra, el embarrado general, los fusibles de seguridad, los contadores de kWh y el embarrado de protección.`,
+        spec: `En edificios de más de 12 plantas pueden distribuirse concentraciones por plantas. En el embarrado se reparten equilibradamente los usuarios monofásicos sobre las fases R, S y T.`
+      },
+      6: {
+        num: `Elemento 06`,
+        owner: `Propiedad: Usuario / Abonado`,
+        title: `Derivación Individual (DI)`,
+        desc: `Línea que parte del embarrado y contador de cada usuario dentro de la centralización y suministra la energía eléctrica directamente hasta el tablero principal interior de su vivienda o local.`,
+        spec: `Compuesta por fase(s), neutro y conductor de protección (tierra) alojados en canalización independiente o tubo protector. Su sección mínima reglamentaria en líneas principales o seccionales nunca será inferior a 4 mm² (ANDE).`
+      },
+      7: {
+        num: `Elemento 07`,
+        owner: `Propiedad: Usuario / Abonado`,
+        title: `Cuadro General de Mando y Protección (DGMP) y Tierra`,
+        desc: `Tablero interior del usuario que integra el Interruptor de Control de Potencia (ICP), Interruptor General Automático (IGA), protección contra sobretensiones, Interruptor Diferencial (ID de 30 mA) y los PIAs de cada circuito independiente.`,
+        spec: `Todo el conjunto se vincula a la toma de tierra del edificio (electrodo ≤ 20 Ω o ≤ 5 Ω con pararrayos) y distribuye circuitos separados para iluminación (10 A), tomas generales (16 A), cocina/horno (25 A) y baños/lavadero (16–20 A).`
+      }
+    };
+
+    function selectChainNode(id) {
+      const node = chainNodes[id];
+      if (!node) return;
+      for (let i = 1; i <= 7; i++) {
+        const btn = document.getElementById('chain-btn-' + i);
+        const rect = document.getElementById('node-rect-' + i);
+        const num = document.getElementById('node-num-' + i);
+        const lbl = document.getElementById('node-lbl-' + i);
+        const sub = document.getElementById('node-sub-' + i);
+        const active = i === id;
+        if (btn) btn.classList.toggle('is-active', active);
+        if (rect) {
+          rect.setAttribute('fill', active ? 'var(--secondary)' : 'var(--surface-container-low)');
+          rect.setAttribute('stroke-width', active ? '2' : '1.5');
+        }
+        if (num) num.setAttribute('fill', active ? 'var(--primary-container)' : 'var(--secondary)');
+        if (lbl) lbl.setAttribute('fill', active ? 'var(--on-primary)' : 'var(--on-surface)');
+        if (sub) sub.setAttribute('fill', active ? 'var(--on-primary)' : 'var(--on-surface-variant)');
+      }
+      const dNum = document.getElementById('chain-detail-num');
+      const dOwner = document.getElementById('chain-detail-owner');
+      const dTitle = document.getElementById('chain-detail-title');
+      const dDesc = document.getElementById('chain-detail-desc');
+      const dSpec = document.getElementById('chain-detail-spec');
+      if (dNum) dNum.textContent = node.num;
+      if (dOwner) dOwner.textContent = node.owner;
+      if (dTitle) dTitle.textContent = node.title;
+      if (dDesc) dDesc.textContent = node.desc;
+      if (dSpec) dSpec.textContent = node.spec;
+    }
+
+    /* --- Datos 05: Checklist del Trámite con Persistencia --- */
+    const checklistItemsByMode = {
+      BT: [
+        {
+          id: `bt_1`,
+          title: `Cálculo de carga instalada, demanda máxima y elección de tarifa BT`,
+          detail: `Definir potencia contratada, equilibrio de fases (si es trifásico) y categoría en el Pliego de Tarifas (Residencial, Otros, Industrial o Gubernamental).`
+        },
+        {
+          id: `bt_2`,
+          title: `Memoria Técnica de Diseño (MTD) o Proyecto Eléctrico visado`,
+          detail: `Incluir esquema unifilar completo, cálculo de sección de conductores (caída ≤ 3–3,5 % / LGA ≤ 0,5 %) y coordinación de protecciones.`
+        },
+        {
+          id: `bt_3`,
+          title: `Solicitud de Abastecimiento (SAEE) y nicho de medición en el lindero`,
+          detail: `Presentar solicitud ante la empresa suministradora y construir el nicho o armario de medida accesible permanentemente desde la vía pública.`
+        },
+        {
+          id: `bt_4`,
+          title: `Montaje del tablero principal (IGA, sobretensiones, DDR 30 mA y PIAs) y puesta a tierra`,
+          detail: `Ejecución por instalador autorizado; jabalina Copperweld/cobre conectada al borne principal de tierra y empalmes únicamente en cajas de registro.`
+        },
+        {
+          id: `bt_5`,
+          title: `Ensayos previos: aislamiento ≥ 0,5 MΩ (500 V CC), continuidad PE y resistencia de tierra`,
+          detail: `Verificar disparo del diferencial en intensidad y tiempo, impedancia de bucle y resistencia de electrodo (≤ 20 Ω o ≤ 5 Ω con pararrayos).`
+        },
+        {
+          id: `bt_6`,
+          title: `Emisión del Certificado de Instalación, Manual de Uso y habilitación del medidor`,
+          detail: `Entregar certificado diligenciado y manual con croquis al titular y a la distribuidora para el precintado del contador y energización.`
+        }
+      ],
+      MT: [
+        {
+          id: `mt_1`,
+          title: `Proyecto técnico MT/BT visado por Colegio Profesional y categoría tarifaria MT`,
+          detail: `Definir potencia del centro de transformación (CT), alimentación en antena, anillo/bucle o paralelo y cálculos de cortocircuito según IEC 60909.`
+        },
+        {
+          id: `mt_2`,
+          title: `Solicitud de Abastecimiento (SAEE) y carta de factibilidad/conformidad de conexión`,
+          detail: `Acordar con la distribuidora el punto de empalme en Media Tensión y los requisitos de interconexión (incluyendo relés de no retorno si hay grupo electrógeno).`
+        },
+        {
+          id: `mt_3`,
+          title: `Construcción del Puesto de Medición y/o Entrega en el lindero con calle pública`,
+          detail: `Cabina aérea o subterránea con acceso directo y permanente desde vía pública, ventilación, distancias mínimas de seguridad y mamparos incombustibles.`
+        },
+        {
+          id: `mt_4`,
+          title: `Celda de medida independiente precintable con 3 TT unipolares y 3 TI`,
+          detail: `Equipos de medición clase reglamentaria según potencia contratada, cumpliendo el Reglamento de Alta Tensión (RAT) y sus ITC.`
+        },
+        {
+          id: `mt_5`,
+          title: `Puesta a tierra de servicio y protección, ensayos dieléctricos y de enclavamientos`,
+          detail: `Verificar resistencia de tierra, rigidez dieléctrica, continuidad equipotencial, relés de protección MT (SEPAM) y selectividad de interruptores.`
+        },
+        {
+          id: `mt_6`,
+          title: `Inspección de organismo autorizado / distribuidora, precintado y energización`,
+          detail: `Autorización administrativa, verificación final en campo por la distribuidora, firma del contrato de suministro MT y puesta en tensión.`
+        }
+      ]
+    };
+
+    let appState = {
+      mode: 'BT',
+      checked: {}
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignorar si el host no permite escritura */
+        }
+      }
+    }
+
+    function renderChecklist() {
+      const mode = appState.mode === 'MT' ? 'MT' : 'BT';
+      const items = checklistItemsByMode[mode];
+      const container = document.getElementById('proc-checklist-container');
+      const progText = document.getElementById('proc-progress-text');
+      const progBar = document.getElementById('proc-progress-bar');
+      const banner = document.getElementById('proc-status-banner');
+      const btnBt = document.getElementById('btn-proc-bt');
+      const btnMt = document.getElementById('btn-proc-mt');
+
+      if (btnBt) {
+        btnBt.classList.toggle('is-active', mode === 'BT');
+        btnBt.setAttribute('aria-pressed', mode === 'BT' ? 'true' : 'false');
+      }
+      if (btnMt) {
+        btnMt.classList.toggle('is-active', mode === 'MT');
+        btnMt.setAttribute('aria-pressed', mode === 'MT' ? 'true' : 'false');
+      }
+
+      if (!container) return;
+      let doneCount = 0;
+      let html = '';
+      items.forEach(function(item, idx) {
+        const isDone = Boolean(appState.checked[item.id]);
+        if (isDone) doneCount++;
+        html += `
+          <div class="checklist-item ${isDone ? 'is-done' : ''}">
+            <button type="button" class="check-toggle" aria-pressed="${isDone ? 'true' : 'false'}" aria-label="Marcar requisito ${idx + 1}: ${item.title}" onclick="toggleChecklistItem('${item.id}')">
+              ${isDone ? '<i data-lucide="check" aria-hidden="true" style="width:20px;height:20px;"></i>' : '<span class="mono" style="font-size:0.85rem;">0' + (idx + 1) + '</span>'}
+            </button>
+            <div>
+              <div style="font-weight:600; color:var(--on-surface); margin-bottom:2px;">${item.title}</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">${item.detail}</div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const pct = Math.round((doneCount / items.length) * 100);
+      if (progText) progText.textContent = `${doneCount} de ${items.length} requisitos verificados (${pct} %)`;
+      if (progBar) progBar.style.width = `${pct}%`;
+
+      if (banner) {
+        banner.classList.remove('is-positive', 'is-warning');
+        if (doneCount === items.length) {
+          banner.classList.add('is-positive');
+          banner.textContent = `Expediente ${mode} completo: todos los requisitos de diseño, verificación y documentación se encuentran listos para la habilitación final del suministro.`;
+        } else if (doneCount === 0) {
+          banner.textContent = `Marca cada hito técnico y administrativo a medida que se completa el expediente de suministro (${mode}). Tu avance se guarda automáticamente.`;
+        } else {
+          banner.classList.add('is-warning');
+          banner.textContent = `Avance parcial en expediente ${mode}: faltan ${items.length - doneCount} verificaciones antes de solicitar la energización ante la distribuidora.`;
+        }
+      }
+    }
+
+    function setProcMode(mode) {
+      appState.mode = mode === 'MT' ? 'MT' : 'BT';
+      renderChecklist();
+      saveState();
+    }
+
+    function toggleChecklistItem(id) {
+      appState.checked[id] = !appState.checked[id];
+      const resetBtn = document.getElementById('btn-reset-checklist');
+      if (resetBtn && resetBtn.dataset.armed === 'true') {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.classList.remove('btn-danger-armed');
+        resetBtn.textContent = `Reiniciar lista`;
+      }
+      renderChecklist();
+      saveState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = `Reiniciar lista`;
+      const items = checklistItemsByMode[appState.mode === 'MT' ? 'MT' : 'BT'];
+      items.forEach(function(item) {
+        delete appState.checked[item.id];
+      });
+      renderChecklist();
+      saveState();
+    }
+
+    function exportChecklist() {
+      const mode = appState.mode === 'MT' ? 'MT' : 'BT';
+      const items = checklistItemsByMode[mode];
+      const lines = [
+        `UNIDAD II — LISTA DE VERIFICACIÓN PARA SUMINISTRO (${mode})`,
+        `================================================================`,
+        ``
+      ];
+      items.forEach(function(item, idx) {
+        const mark = appState.checked[item.id] ? `[COMPLETADO]` : `[PENDIENTE] `;
+        lines.push(`${idx + 1}. ${mark} ${item.title}`);
+        lines.push(`   ${item.detail}`);
+        lines.push(``);
+      });
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `expediente_suministro_${mode.toLowerCase()}.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `expediente_suministro_${mode.toLowerCase()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* --- Gráfico Chart.js: Impacto de Armónicos --- */
+    function initHarmonicsChart() {
+      const canvas = document.getElementById('harmonicsChart');
+      if (!canvas || !window.Chart) return;
+      const c1 = getToken('--data-4', '#b84a39');
+      const c2 = getToken('--data-2', '#d99000');
+      const c3 = getToken('--data-1', '#1f4e5f');
+      const ink = getToken('--on-surface', '#17181a');
+      const muted = getToken('--on-surface-variant', '#56585c');
+      const grid = getToken('--outline-variant', '#dedad0');
+
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Máquinas monofásicas', 'Máquinas trifásicas', 'Transformadores'],
+          datasets: [{
+            label: 'Reducción estimada de vida útil (%)',
+            data: [32.5, 18.0, 5.0],
+            backgroundColor: [c1, c2, c3],
+            borderWidth: 0,
+            borderRadius: 4,
+            barPercentage: 0.56
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ' Reducción de vida útil: ' + ctx.parsed.x.toFixed(1).replace('.', ',') + ' %';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 40,
+              grid: { color: grid },
+              ticks: {
+                color: muted,
+                font: { family: 'Geist Mono, monospace', size: 11 },
+                callback: function(v) { return v + ' %'; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: ink,
+                font: { family: 'Plus Jakarta Sans, sans-serif', size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* --- Inicialización --- */
+    document.addEventListener('DOMContentLoaded', async function() {
+      selectEarthingScheme('TT');
+      selectMeterMode('directo');
+      selectChainNode(1);
+      updateDemandCalc();
+      initHarmonicsChart();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mode === 'BT' || saved.mode === 'MT') {
+              appState.mode = saved.mode;
+            }
+            if (saved.checked && typeof saved.checked === 'object') {
+              appState.checked = saved.checked;
+            }
+          }
+        } catch (e) {
+          /* Iniciar con estado por defecto */
+        }
+      }
+
+      renderChecklist();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

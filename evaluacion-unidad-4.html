@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación · Unidad IV · Sobrecorrientes y protección</title>
+<style>
+:root{--azul:#0c2340;--azul2:#16365e;--oro:#f5b700;--fondo:#f4f6f9;--texto:#1d2733;--suave:#5b6878;--linea:#dde3ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}
+header.t{border-left:6px solid var(--oro);padding:6px 0 6px 16px;margin-bottom:22px}
+header.t .k{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+h1{margin:4px 0 8px;font-size:clamp(1.5rem,4.5vw,2rem);color:var(--azul);line-height:1.2}
+.intro{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--suave);margin-bottom:18px}
+fieldset.q{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;margin:0 0 14px;min-width:0}
+legend{font-weight:700;color:var(--azul);padding:0 6px;font-size:16px;max-width:100%}
+label.op{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;margin:6px 0;border:1px solid var(--linea);border-radius:8px;cursor:pointer;font-size:15px}
+label.op:hover{background:#f7faff}
+label.op input{margin-top:4px;flex:0 0 auto;width:18px;height:18px}
+.fb{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;font-size:14px}
+.fb.good{display:block;background:#e3f4ec;color:#1f5c3a;border-left:4px solid #1f7a4d}
+.fb.bad{display:block;background:#fdecec;color:#7a1f1f;border-left:4px solid #b03a3a}
+.fb.warn{display:block;background:#fff8e1;color:#4a3d10;border-left:4px solid var(--oro)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:8px;border:0;cursor:pointer;background:var(--azul);color:#fff}
+button:hover{background:var(--azul2)}
+button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}
+#res{display:none;background:#fff;border:2px solid var(--azul);border-radius:10px;padding:16px 18px;font-size:16px;color:var(--azul);margin-top:8px}
+footer.p{margin-top:36px;font-size:13px;color:var(--suave);border-top:1px solid var(--linea);padding-top:12px}
+@media print{.sitio-nav,.acciones{display:none}}
+</style>
+</head>
+<body>
+<div class="sitio-nav" style="position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 14px;margin:0;background:#0c2340;color:#e8eef7;font:500 13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border-bottom:3px solid #f5b700;box-sizing:border-box"><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="index.html" style="color:#ffd166;text-decoration:none;font-weight:600;font-size:13px;line-height:1.3">&larr; Programa</a><a href="evaluacion-unidad-4.html" style="color:#ffd166;text-decoration:none;font-weight:600;font-size:13px;line-height:1.3">Evaluación de la unidad</a></span><span style="opacity:.85;font-size:12px">Instalaciones Eléctricas en BT</span></div>
+<main>
+<header class="t">
+  <p class="k">Evaluación · Instalaciones Eléctricas en Baja Tensión</p>
+  <h1>Unidad IV · Sobrecorrientes y protección</h1>
+</header>
+<div class="intro">
+  Responda las <strong>8 preguntas</strong> de selección múltiple. Cada pregunta tiene una sola respuesta correcta. Al presionar <strong>Corregir</strong> se muestra el resultado y la explicación de cada pregunta.
+</div>
+<div id="quiz"></div>
+<div class="acciones">
+  <button type="button" onclick="corregir()">Corregir evaluación</button>
+  <button type="button" class="sec" onclick="reiniciar()">Reiniciar</button>
+</div>
+<div id="res"></div>
+<footer class="p">
+  Instituto de Formación Profesional de Tercer Nivel “La Paz” · Res. MEC Nº 118/00<br>
+  Docente: %DOC%
+</footer>
+</main>
+<script>
+const DATA=[{"q": "La sobrecarga se diferencia del cortocircuito porque:", "o": ["La sobrecarga tiene impedancia casi nula", "La sobrecarga es exceso de corriente en un circuito sano y el cortocircuito es una conexión de muy baja impedancia", "El cortocircuito solo ocurre en corriente continua", "Ambos son iguales"], "a": 1, "e": "La sobrecarga calienta gradualmente; el cortocircuito produce corrientes muy altas en milisegundos."}, {"q": "El dispositivo que protege contra corrientes de fuga y contactos indirectos es:", "o": ["Fusible", "Interruptor termomagnético", "Interruptor diferencial", "Seccionador"], "a": 2, "e": "El diferencial detecta desequilibrios de corriente entre fase y neutro."}, {"q": "Un interruptor termomagnético protege contra:", "o": ["Solo corrientes de fuga", "Sobrecarga (elemento térmico) y cortocircuito (elemento magnético)", "Solo tensiones elevadas", "Solo sobretensiones atmosféricas"], "a": 1, "e": "El elemento térmico actúa en sobrecarga y el magnético en cortocircuito."}, {"q": "La condición básica de selección de la protección es:", "o": ["In ≤ Ib ≤ Iz", "Ib ≤ In ≤ Iz", "Iz ≤ In ≤ Ib", "Ib ≥ Iz ≥ In"], "a": 1, "e": "La corriente de empleo no supera la nominal de protección, y ésta no supera la admisible del conductor."}, {"q": "Un circuito monofásico de 3 000 W, 220 V y cos φ = 0,9 tiene una corriente de empleo de:", "o": ["10,0 A", "13,6 A", "15,2 A", "20,4 A"], "a": 2, "e": "Ib = 3 000 / (220 · 0,9) ≈ 15,2 A."}, {"q": "En selectividad, el interruptor aguas arriba debe:", "o": ["Tener menor corriente nominal que el de aguas abajo", "Tener mayor corriente nominal y curvas de disparo compatibles", "No existir", "Ser siempre un fusible de 6 A"], "a": 1, "e": "Así, ante una falla actúa primero el dispositivo más cercano a ella."}, {"q": "El poder de corte de un interruptor debe ser:", "o": ["Menor que la corriente de cortocircuito presunta", "Igual a la tensión nominal", "Mayor o igual que la corriente de cortocircuito presunta en su punto de instalación", "Cualquier valor"], "a": 2, "e": "Si el poder de corte es insuficiente, el interruptor puede dañarse al interrumpir la falla."}, {"q": "Según IEC 60364-4-43, la corriente de actuación I2 debe cumplir:", "o": ["I2 ≤ 1,45 · Iz", "I2 ≥ 2 · In", "I2 = Ib", "I2 ≤ 0,5 · Iz"], "a": 0, "e": "Es la condición que asegura la actuación de la protección con el conductor protegido."}];
+const root=document.getElementById('quiz');
+function render(){
+  DATA.forEach(function(q,i){
+    const f=document.createElement('fieldset'); f.className='q'; f.id='q'+i;
+    const lg=document.createElement('legend'); lg.textContent=(i+1)+'. '+q.q; f.appendChild(lg);
+    q.o.forEach(function(op,j){
+      const l=document.createElement('label'); l.className='op';
+      const r=document.createElement('input'); r.type='radio'; r.name='q'+i; r.value=j;
+      const t=document.createElement('span'); t.textContent=op;
+      l.appendChild(r); l.appendChild(t); f.appendChild(l);
+    });
+    const fb=document.createElement('div'); fb.className='fb'; fb.id='fb'+i; f.appendChild(fb);
+    root.appendChild(f);
+  });
+}
+function corregir(){
+  let ok=0, sin=0;
+  DATA.forEach(function(q,i){
+    const sel=document.querySelector('input[name=q'+i+']:checked');
+    const fb=document.getElementById('fb'+i);
+    if(!sel){ sin++; fb.className='fb warn'; fb.textContent='Sin responder. Respuesta correcta: '+q.o[q.a]+'. '+q.e; return; }
+    if(parseInt(sel.value,10)===q.a){ ok++; fb.className='fb good'; fb.textContent='Correcta. '+q.e; }
+    else { fb.className='fb bad'; fb.textContent='Incorrecta. Respuesta correcta: '+q.o[q.a]+'. '+q.e; }
+  });
+  const res=document.getElementById('res');
+  let msg = ok===DATA.length ? 'Dominio completo de la unidad.' : (ok>=6 ? 'Buen desempeño. Revise las preguntas incorrectas.' : 'Conviene repasar la unidad antes de continuar.');
+  res.style.display='block';
+  res.innerHTML='Resultado: <strong>'+ok+' / '+DATA.length+'</strong>'+(sin?' · Sin responder: '+sin:'')+'<br>'+msg;
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reiniciar(){
+  document.querySelectorAll('input[type=radio]').forEach(function(r){ r.checked=false; });
+  document.querySelectorAll('.fb').forEach(function(f){ f.className='fb'; f.textContent=''; });
+  const res=document.getElementById('res'); res.style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
