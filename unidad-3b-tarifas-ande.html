@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Unidad III — Estructura tarifaria, requisitos legales y costos en Baja Tensión (ANDE)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border-secondary: #c8c4b8;
+      --chip-bg: #f5e6c4;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdf2f0;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared semantic & foundation tokens */
+      --positive: #2b6e52;
+      --positive-bg: #eef5f1;
+      --warning: #785008;
+      --warning-bg: #fbf4e2;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Briefing elements */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+    }
+
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--chip-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+
+    /* Quick jump nav */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Cards & Figures */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Section grid layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .pillar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pillar-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      background: var(--surface-container);
+    }
+    .pillar-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pillar-btn[aria-selected="true"] .index-num {
+      color: var(--primary-container);
+    }
+
+    .pillar-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .spec-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .spec-item-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .spec-item-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-text {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    .check-sub {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .check-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+    thead th.num {
+      text-align: right;
+    }
+
+    /* Chart container */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-border-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 380px;
+    }
+    .chart-legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+    .dot-1 { background: var(--data-1); }
+    .dot-2 { background: var(--data-2); }
+    .dot-3 { background: var(--data-3); }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+    }
+    select {
+      padding-right: var(--space-xl);
+      font-family: var(--font-body);
+      font-weight: 500;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .sim-result-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .result-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .result-total {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+    .result-unit-rate {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--card-border);
+      font-size: 0.9375rem;
+    }
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+    .breakdown-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .status-banner--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .status-banner--warn {
+      border-left-color: var(--tertiary);
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .status-banner--error {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    /* SVG schematic */
+    .schematic-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+    }
+    .schematic-svg {
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+      display: block;
+    }
+
+    /* Collapsible details */
+    details.method-drawer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    details.method-drawer summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.method-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .split-grid,
+      .pillar-layout,
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+      .chart-box {
+        min-height: 300px;
+        height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="sitio-nav"><a href="index.html">&larr; Programa de la materia</a><span>Instalaciones Eléctricas en Baja Tensión · ANDE</span></div>
+  <main class="page-grid">
+
+    <!-- HEADER / OPENING -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Unidad III</span>
+          <span class="dossier-meta">ANDE Paraguay · Baja Tensión · Pliego de Tarifas N° 21</span>
+        </div>
+        <span class="dossier-meta">Actualización vigente: Noviembre 2024</span>
+      </div>
+
+      <h1 class="title">Estructura tarifaria, requisitos legales y costos en Baja Tensión (ANDE)</h1>
+      <p class="standfirst">En la red de distribución paraguaya, el diseño de la acometida, la llave termomagnética y el factor de potencia determinan tanto la habilitación legal del suministro como el costo real de cada kilovatio-hora.</p>
+
+      <nav class="toc-strip" aria-label="Navegación de secciones">
+        <a class="toc-link" href="#sec-legal"><span class="index-num">01</span> Requisitos legales y normativos</a>
+        <a class="toc-link" href="#sec-potencia"><span class="index-num">02</span> Potencia solicitada y categorías</a>
+        <a class="toc-link" href="#sec-tarifas"><span class="index-num">03</span> Costos y escalón de faja única</a>
+        <a class="toc-link" href="#sec-simulador"><span class="index-num">04</span> Simulador de factura y factor de potencia</a>
+      </nav>
+    </header>
+
+    <!-- KEY METRICS STRIP -->
+    <section aria-label="Indicadores normativos clave">
+      <div class="card-grid">
+        <article class="figure-card kpi-card">
+          <span class="kpi-label">Tensión y frecuencia BT</span>
+          <span class="kpi-value">380 / 220 V</span>
+          <span class="kpi-note">50 Hz (±2 %). Trifásico tetrafilar con neutro a tierra; monofásico 380/√3 V.</span>
+        </article>
+        <article class="figure-card kpi-card">
+          <span class="kpi-label">Límite de potencia BT</span>
+          <span class="kpi-value">41,58 kW</span>
+          <span class="kpi-note">Directo en BT. Entre 41,58 y 66 kW requiere consulta; &gt; 66 kW pasa a MT.</span>
+        </article>
+        <article class="figure-card kpi-card">
+          <span class="kpi-label">Factor de potencia mínimo</span>
+          <span class="kpi-value">cos φ 0,92</span>
+          <span class="kpi-note">+4,0 % de recargo por cada centésimo inferior. Corte posible si baja de 0,80.</span>
+        </article>
+        <article class="figure-card kpi-card">
+          <span class="kpi-label">Rango tarifario Cat. 142</span>
+          <span class="kpi-value">311,55 – 435,51</span>
+          <span class="kpi-note">Guaraníes por kWh en 6 fajas residenciales. Tarifa Otros (410): 406,00 ₲/kWh.</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: LEGAL AND REGULATORY FRAMEWORK -->
+    <section id="sec-legal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Marco Legal</span>
+          <span class="dossier-meta">Ley N° 966/64 · Reglamento BT Res. 146/71 · Ley N° 3480/2008</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Ninguna instalación interior puede conectarse sin aprobación reglamentaria</h2>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">El régimen eléctrico paraguayo distingue estrictamente entre la red pública de la Administración Nacional de Electricidad (ANDE) y las instalaciones privadas del usuario. Conforme al <strong>Artículo 104 de la Ley N° 966/64</strong> (Carta Orgánica de la ANDE), toda instalación eléctrica interior hasta su conexión al medidor corre por cuenta del usuario, debe ejecutarse conforme a los reglamentos dictados por la entidad y requiere aprobación previa antes de recibir energía.</p>
+          <p class="prose">El <strong>Reglamento para Instalaciones Eléctricas de Baja Tensión</strong> (aprobado por Resolución N° 146/71) rige para todas las instalaciones cuya tensión de servicio sea igual o inferior a <strong>1.000 V</strong>, incluyendo el lado primario de equipos especiales como rayos X o tubos luminosos. Su cumplimiento no es meramente formal: condiciona la habilitación de la acometida, la seguridad contra contactos indirectos y la estabilidad del suministro.</p>
+        </div>
+
+        <aside class="aside-box" aria-label="Jerarquía normativa aplicable">
+          <p class="aside-box-title">Cuatro normas que estructuran la Baja Tensión</p>
+          <ul style="margin:0; padding-left: var(--space-md); display:flex; flex-direction:column; gap: var(--space-xs); font-size:0.9375rem;">
+            <li><strong>Ley N° 966/64:</strong> Carta Orgánica (Art. 104 aprobación, Art. 107 prohibición de reventa, Art. 119 alumbrado público).</li>
+            <li><strong>Resolución N° 146/71:</strong> Reglamento técnico de BT (tensiones, caídas admisibles, medidores, tierras y canalizaciones).</li>
+            <li><strong>Ley N° 3480/2008:</strong> Crea la Tarifa Social con descuentos de 75 %, 50 % y 25 % hasta 300 kWh/mes.</li>
+            <li><strong>Pliego de Tarifas N° 21 (Nov. 2024):</strong> Decreto N° 6904/2017, Res. N° 38788/2017 y Decreto N° 3978/2020; fija fajas, mínimos y recargos.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE REGULATORY EXPLORER -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="card-title">Requisitos técnicos y legales obligatorios en obra</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Seleccione cada requisito reglamentario para inspeccionar sus parámetros numéricos, restricciones constructivas y respaldo normativo.</p>
+
+        <div class="pillar-layout">
+          <div class="pillar-list" role="tablist" aria-label="Pilares normativos en Baja Tensión">
+            <button type="button" class="pillar-btn" role="tab" aria-selected="true" onclick="selectPillar(0)" id="pillar-tab-0">
+              <span class="index-num">01</span> Acometida y límites monofásicos
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(1)" id="pillar-tab-1">
+              <span class="index-num">02</span> Ubicación de medidores y reventa
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(2)" id="pillar-tab-2">
+              <span class="index-num">03</span> Caídas de tensión admisibles
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(3)" id="pillar-tab-3">
+              <span class="index-num">04</span> Canalizaciones, empalmes y cajas
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(4)" id="pillar-tab-4">
+              <span class="index-num">05</span> Puesta a tierra de equipos
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(5)" id="pillar-tab-5">
+              <span class="index-num">06</span> Factor de potencia y generación
+            </button>
+          </div>
+
+          <article class="figure-card pillar-detail" id="pillar-panel" role="tabpanel" aria-labelledby="pillar-tab-0">
+            <!-- Populated by JS -->
+          </article>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE CHECKLIST -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="check-progress-row">
+          <div>
+            <h3 class="card-title" style="margin-bottom:0;">Lista de verificación previa a la solicitud de abastecimiento (SAEE)</h3>
+            <span class="field-hint">Marque los puntos verificados en el proyecto antes de presentar el pedido de conexión ante la ANDE.</span>
+          </div>
+          <span class="tag-chip" id="checklist-badge">0 de 6 verificados</span>
+        </div>
+
+        <div class="checklist-grid">
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist()" class="req-check">
+            <span class="check-text">
+              <strong>Medidor sobre línea externa municipal</strong>
+              <span class="check-sub">Acceso directo desde la calle sin ingresar a la propiedad (Num. 11.8.1).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist()" class="req-check">
+            <span class="check-text">
+              <strong>Caída de tensión dentro de límite</strong>
+              <span class="check-sub">Máx. 4 % en iluminación (2 %+2 %) y 5 % en fuerza motriz (4 %+1 %) (Num. 19.2.1).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist()" class="req-check">
+            <span class="check-text">
+              <strong>Circuitos monofásicos ≤ 10 A (2.200 W)</strong>
+              <span class="check-sub">Acometida monofásica solo si la carga instalada total no supera 10 kW (Num. 14.4.2 / 14.5.1).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist()" class="req-check">
+            <span class="check-text">
+              <strong>Conductores continuos sin empalmes en tubo</strong>
+              <span class="check-sub">Uniones exclusivamente en cajas accesibles; prohibido tubo liviano en losas (Num. 27.5).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist()" class="req-check">
+            <span class="check-text">
+              <strong>Masas metálicas puestas a tierra</strong>
+              <span class="check-sub">Tableros, cajas, tubos metálicos continuos y carcasa de medidor a tierra (Num. 22.3.1).</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist()" class="req-check">
+            <span class="check-text">
+              <strong>Llave TM acorde a potencia solicitada</strong>
+              <span class="check-sub">Define KPL, depósito de garantía y mínimo mensual; ≤ 41,58 kW directo en BT (Ítem 3.19).</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: REQUESTED POWER & CONSUMER GROUPS -->
+    <section id="sec-potencia">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Potencia y Clasificación</span>
+          <span class="dossier-meta">Ítem 3.19 y 3.23 del Pliego N° 21 · Criterio de Grupo</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">La llave termomagnética determina la categoría, los derechos de conexión y el paso a Media Tensión</h2>
+
+      <p class="prose">En Baja Tensión, el Pliego de Tarifas N° 21 establece que la <strong>Potencia Solicitada</strong> queda definida por la llave limitadora de carga o <strong>llave termomagnética (TM)</strong> de la instalación. Este calibre no es solo un dispositivo de protección contra sobrecargas y cortocircuitos: a partir de él la ANDE calcula la tasa de conexión (KPL), el depósito de garantía y el consumo mínimo obligatorio facturable cada mes.</p>
+
+      <!-- VECTOR SCHEMATIC: POWER THRESHOLDS -->
+      <figure class="figure-card" style="margin: var(--space-lg) 0;">
+        <figcaption style="margin-bottom: var(--space-sm);">
+          <h3 class="card-title">Umbrales de potencia solicitada y transición entre Baja y Media Tensión</h3>
+          <span class="field-hint">Esquema de decisión técnica según el ítem 3.19 del Pliego de Tarifas N° 21 y el Reglamento de BT.</span>
+        </figcaption>
+
+        <div class="schematic-wrap">
+          <svg class="schematic-svg" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de umbrales de potencia solicitada en Baja Tensión y Media Tensión">
+            <!-- Base track -->
+            <rect x="20" y="64" width="205" height="54" rx="4" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+            <rect x="235" y="64" width="215" height="54" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <rect x="460" y="64" width="185" height="54" rx="4" fill="var(--warning-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <rect x="655" y="64" width="185" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Threshold markers -->
+            <line x1="20" y1="42" x2="20" y2="132" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="20" y="32" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">0 kW</text>
+
+            <line x1="230" y1="42" x2="230" y2="132" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="230" y="32" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">10 kW</text>
+
+            <line x1="455" y1="42" x2="455" y2="132" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="455" y="32" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">41,58 kW</text>
+
+            <line x1="650" y1="42" x2="650" y2="132" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="650" y="32" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">66 kW</text>
+
+            <!-- Segment labels inside boxes -->
+            <text x="122" y="87" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Monofásico BT</text>
+            <text x="122" y="105" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--positive)">220 V (380/√3 V)</text>
+
+            <text x="342" y="87" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Trifásico directo BT</text>
+            <text x="342" y="105" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">380 V · hasta 30 kW en 142/410</text>
+
+            <text x="552" y="87" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Zona condicionada</text>
+            <text x="552" y="105" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">BT previa consulta técnica</text>
+
+            <text x="747" y="87" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Media Tensión (MT)</text>
+            <text x="747" y="105" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">23.000 V obligatorio</text>
+
+            <!-- Bottom annotations -->
+            <text x="122" y="152" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Cat. 141 Social: TM ≤ 16 A</text>
+            <text x="122" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">y máx. 300 kWh/mes</text>
+
+            <text x="342" y="152" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Cat. 142 y 410 admiten carga</text>
+            <text x="342" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">contratada hasta 30 kW</text>
+
+            <text x="552" y="152" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">ANDE evalúa capacidad</text>
+            <text x="552" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">de transformador y línea BT</text>
+
+            <text x="747" y="152" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Requiere Puesto de</text>
+            <text x="747" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Distribución (23 kV / 380 V)</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="split-grid">
+        <div>
+          <h3 class="card-title">Regla del uso principal (relación 10 a 1) y grupos de consumo</h3>
+          <p class="prose">El ítem 3.23 del Pliego N° 21 clasifica a los clientes según la modalidad de consumo de mayor relevancia. Para mantener una única categoría cuando coexisten usos distintos —por ejemplo, una vivienda para el sereno dentro de un establecimiento industrial o un local comercial anexo—, la carga instalada para el <strong>uso principal debe guardar una relación mínima de 10 a 1</strong> respecto a los usos subsidiarios.</p>
+        </div>
+        <div class="aside-box">
+          <p class="aside-box-title">Otros grupos regulados en Baja Tensión</p>
+          <p style="margin:0; font-size:0.9375rem;">Además de Social (141), Residencial (142) y Otros (410), el Pliego contempla el <strong>Grupo Industrial BT</strong> (exige certificado vigente del Registro Industrial del Ministerio de Industria y Comercio), el <strong>Grupo Gubernamental BT</strong> (reparticiones del Presupuesto General y municipios) y el <strong>Servicio de Alumbrado Público (Cat. 90-2)</strong> regido por el Art. 119 de la Ley N° 966/64.</p>
+        </div>
+      </div>
+
+      <!-- MINIMUM BILLING BY CONTRACTED LOAD TABLE -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="card-title">Consumo mínimo mensual obligatorio según carga contratada (Cat. 142 y 410)</h3>
+        <p class="prose" style="margin-bottom: var(--space-sm);">Aunque el medidor registre cero consumo en un mes, la ANDE factura obligatoriamente un piso mínimo de kilovatios-hora proporcional a la potencia contratada en el tablero:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rango de Carga Contratada (kW)</th>
+                <th>Categorías aplicables</th>
+                <th class="num">Mínimo facturable (kWh/mes)</th>
+                <th class="num">Mínimo en Cat. 142 (₲/mes)</th>
+                <th class="num">Mínimo en Cat. 410 (₲/mes)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hasta 3,0 kW <span class="field-hint">(Cat. 410 desde 0,3 kW)</span></td>
+                <td>142 Residencial · 410 Otros</td>
+                <td class="num">15 kWh</td>
+                <td class="num">4.673 ₲</td>
+                <td class="num">6.090 ₲</td>
+              </tr>
+              <tr>
+                <td>De 3,1 a 6,0 kW</td>
+                <td>142 Residencial · 410 Otros</td>
+                <td class="num">30 kWh</td>
+                <td class="num">9.347 ₲</td>
+                <td class="num">12.180 ₲</td>
+              </tr>
+              <tr>
+                <td>De 6,1 a 12,0 kW</td>
+                <td>142 Residencial · 410 Otros</td>
+                <td class="num">60 kWh</td>
+                <td class="num">20.993 ₲</td>
+                <td class="num">24.360 ₲</td>
+              </tr>
+              <tr>
+                <td>De 12,1 a 24,0 kW</td>
+                <td>142 Residencial · 410 Otros</td>
+                <td class="num">120 kWh</td>
+                <td class="num">41.987 ₲</td>
+                <td class="num">48.720 ₲</td>
+              </tr>
+              <tr>
+                <td>Mayor a 24,0 kW <span class="field-hint">(hasta 30 kW)</span></td>
+                <td>142 Residencial · 410 Otros</td>
+                <td class="num">240 kWh</td>
+                <td class="num">87.708 ₲</td>
+                <td class="num">97.440 ₲</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: TARIFF COSTS & CLIFF EFFECT -->
+    <section id="sec-tarifas">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Costos Tarifarios</span>
+          <span class="dossier-meta">Categorías 141, 142 y 410 · Pliego N° 21 (₲/kWh)</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Un solo precio por faja para todo el mes produce saltos bruscos en la factura</h2>
+
+      <p class="prose">La regla más determinante —y a menudo menos intuitiva— de la estructura tarifaria residencial de la ANDE figura en la observación de las categorías 141 y 142: <strong>el consumo total registrado del mes se factura aplicando un único precio de la faja tarifaria que corresponda a la totalidad del consumo</strong>. A diferencia de un impuesto progresivo por tramos, cruzar de 300 a 301 kWh eleva el precio de los 301 kilovatios-hora completos.</p>
+      <p class="prose">En la <strong>Categoría 141 (Consumo Social)</strong> el efecto es aún más pronunciado, porque al cambio de faja se suma la reducción del subsidio de la Ley N° 3480/2008: pasar de 100 a 101 kWh reduce el descuento del 75 % al 50 %, duplicando prácticamente el importe a pagar por un solo kilovatio-hora adicional.</p>
+
+      <!-- CHART CARD -->
+      <article class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="chart-controls">
+          <div>
+            <h3 class="card-title">Curva de costo mensual y escalones tarifarios (0 a 1.200 kWh)</h3>
+            <span class="field-hint">Comparación directa entre Consumo Social (141), Residencial (142) y Otros (410) con FP ≥ 0,92.</span>
+          </div>
+          <div class="btn-group" role="group" aria-label="Modo de visualización del gráfico">
+            <button type="button" class="btn btn-secondary" id="btn-mode-total" aria-pressed="true" onclick="setChartMode('total')">Costo total (₲/mes)</button>
+            <button type="button" class="btn btn-secondary" id="btn-mode-unit" aria-pressed="false" onclick="setChartMode('unit')">Tarifa efectiva (₲/kWh)</button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="tariffChart" aria-label="Gráfico comparativo de tarifas de Baja Tensión de la ANDE"></canvas>
+        </div>
+
+        <div class="chart-legend-strip">
+          <span><span class="legend-dot dot-1"></span>Cat. 142 Residencial (6 fajas, hasta 435,51 ₲/kWh)</span>
+          <span><span class="legend-dot dot-2"></span>Cat. 410 Otros (tarifa única 406,00 ₲/kWh)</span>
+          <span><span class="legend-dot dot-3"></span>Cat. 141 Social (descuento Ley 3480 hasta 300 kWh)</span>
+        </div>
+      </article>
+
+      <!-- TARIFF TABLES SIDE BY SIDE -->
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Faja de consumo (Cat. 142 Residencial)</th>
+                <th class="num">Tarifa única (₲/kWh)</th>
+                <th class="num">Costo al techo de faja</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 – 50 kWh</td>
+                <td class="num">311,55</td>
+                <td class="num">15.578 ₲</td>
+              </tr>
+              <tr>
+                <td>51 – 150 kWh</td>
+                <td class="num">349,89</td>
+                <td class="num">52.484 ₲</td>
+              </tr>
+              <tr>
+                <td>151 – 300 kWh</td>
+                <td class="num">365,45</td>
+                <td class="num">109.635 ₲</td>
+              </tr>
+              <tr>
+                <td>301 – 500 kWh</td>
+                <td class="num">403,82</td>
+                <td class="num">201.910 ₲</td>
+              </tr>
+              <tr>
+                <td>501 – 1.000 kWh</td>
+                <td class="num">420,27</td>
+                <td class="num">420.270 ₲</td>
+              </tr>
+              <tr>
+                <td>Mayor a 1.000 kWh</td>
+                <td class="num">435,51</td>
+                <td class="num">435.946 ₲ <span class="field-hint">(1.001 kWh)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rango Tarifa Social (Cat. 141 · TM ≤ 16 A)</th>
+                <th class="num">Descuento Ley 3480</th>
+                <th class="num">Tarifa neta efectiva</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 – 50 kWh</td>
+                <td class="num">75 %</td>
+                <td class="num">77,89 ₲/kWh</td>
+              </tr>
+              <tr>
+                <td>51 – 100 kWh</td>
+                <td class="num">75 %</td>
+                <td class="num">87,47 ₲/kWh</td>
+              </tr>
+              <tr>
+                <td>101 – 150 kWh</td>
+                <td class="num">50 %</td>
+                <td class="num">174,95 ₲/kWh</td>
+              </tr>
+              <tr>
+                <td>151 – 200 kWh</td>
+                <td class="num">50 %</td>
+                <td class="num">182,73 ₲/kWh</td>
+              </tr>
+              <tr>
+                <td>201 – 300 kWh</td>
+                <td class="num">25 %</td>
+                <td class="num">274,09 ₲/kWh</td>
+              </tr>
+              <tr>
+                <td><strong>Cat. 410 Otros (referencia comercial)</strong></td>
+                <td class="num">Sin subsidio</td>
+                <td class="num"><strong>406,00 ₲/kWh</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE BILLING & POWER FACTOR SIMULATOR -->
+    <section id="sec-simulador">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Simulador de Costos</span>
+          <span class="dossier-meta">Pliego N° 21 · Ítem 4.5 (Recargo por Factor de Potencia)</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Simulador de facturación en Baja Tensión y penalización por energía reactiva</h2>
+      <p class="prose" style="margin-bottom: var(--space-md);">Pruebe escenarios reales o ajuste el consumo mensual, la potencia contratada y el factor de potencia medio (<span style="font-family:var(--font-label);">cos φ</span>) para observar cómo se combinan el piso mínimo, el salto de faja y el recargo del 4 % por cada centésimo inferior a 0,92.</p>
+
+      <div class="btn-group" style="margin-bottom: var(--space-lg);" aria-label="Escenarios rápidos">
+        <button type="button" class="btn btn-secondary" onclick="loadPreset('social95')">Social 95 kWh (75 % desc.)</button>
+        <button type="button" class="btn btn-secondary" onclick="loadPreset('cliff301')">Salto crítico 301 kWh (Cat. 142)</button>
+        <button type="button" class="btn btn-secondary" onclick="loadPreset('high650')">Residencial 650 kWh (12 kW)</button>
+        <button type="button" class="btn btn-secondary" onclick="loadPreset('comercial85')">Comercio Otros · cos φ 0,85</button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- INPUTS PANEL -->
+        <div class="figure-card sim-form">
+          <div class="field-group">
+            <label class="field-label" for="sim-cat">Categoría tarifaria en Baja Tensión</label>
+            <select id="sim-cat" onchange="onCategoryChange()">
+              <option value="142">Categoría 142 — Residencial o Doméstico (BT)</option>
+              <option value="141">Categoría 141 — Consumo Social (Ley N° 3480/2008)</option>
+              <option value="410">Categoría 410 — Grupo de Consumo Otros (Comercio/Servicios)</option>
+            </select>
+            <span class="field-hint" id="cat-rule-hint">Carga contratada hasta 30 kW · 6 fajas escalonadas por consumo total.</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="num-kwh">Consumo mensual registrado (kWh)</label>
+            <div class="input-row">
+              <input type="range" id="slider-kwh" min="0" max="1500" step="1" value="301" oninput="syncKwhFromSlider(this.value)">
+              <input type="number" id="num-kwh" min="0" max="5000" step="1" value="301" oninput="syncKwhFromNumber(this.value)">
+            </div>
+            <span class="field-hint">Pruebe comparar 300 kWh frente a 301 kWh, o 100 frente a 101 kWh en Tarifa Social.</span>
+          </div>
+
+          <div class="field-group" id="potencia-group">
+            <label class="field-label" for="sim-kw">Carga contratada — llave TM (para mínimo mensual)</label>
+            <select id="sim-kw" onchange="calculateTariff()">
+              <option value="15">Hasta 3,0 kW → mínimo 15 kWh/mes</option>
+              <option value="30" selected>De 3,1 a 6,0 kW → mínimo 30 kWh/mes</option>
+              <option value="60">De 6,1 a 12,0 kW → mínimo 60 kWh/mes</option>
+              <option value="120">De 12,1 a 24,0 kW → mínimo 120 kWh/mes</option>
+              <option value="240">De 24,1 a 30,0 kW → mínimo 240 kWh/mes</option>
+            </select>
+            <span class="field-hint" id="kw-hint">Si el consumo medido es menor al mínimo, se factura el piso obligatorio.</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="num-fp">Factor de potencia medio mensual (cos φ)</label>
+            <div class="input-row">
+              <input type="range" id="slider-fp" min="0.70" max="1.00" step="0.01" value="0.92" oninput="syncFpFromSlider(this.value)">
+              <input type="number" id="num-fp" min="0.50" max="1.00" step="0.01" value="0.92" oninput="syncFpFromNumber(this.value)">
+            </div>
+            <span class="field-hint">Ítem 4.5: sin recargo desde 0,92. Penalidad del 4,0 % por cada centésimo inferior.</span>
+          </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div class="sim-result-card" aria-live="polite">
+          <div class="result-hero">
+            <div>
+              <span class="kpi-label">Importe neto de energía estimado</span>
+              <div class="result-total" id="res-total">121.550 ₲</div>
+            </div>
+            <div class="result-unit-rate" id="res-effective-rate">403,82 ₲/kWh efectivo</div>
+          </div>
+
+          <ul class="breakdown-list">
+            <li class="breakdown-row">
+              <span>Consumo facturable aplicado</span>
+              <span class="breakdown-val" id="res-kwh-billed">301 kWh</span>
+            </li>
+            <li class="breakdown-row">
+              <span>Faja tarifaria y precio base</span>
+              <span class="breakdown-val" id="res-band">301–500 kWh · 403,82 ₲</span>
+            </li>
+            <li class="breakdown-row">
+              <span>Descuento Ley N° 3480/2008</span>
+              <span class="breakdown-val" id="res-discount">0 % (no aplica)</span>
+            </li>
+            <li class="breakdown-row">
+              <span>Subtotal energía activa</span>
+              <span class="breakdown-val" id="res-subtotal">121.550 ₲</span>
+            </li>
+            <li class="breakdown-row">
+              <span>Recargo por bajo factor de potencia</span>
+              <span class="breakdown-val" id="res-fp-penalty">0 % (0 ₲)</span>
+            </li>
+          </ul>
+
+          <div class="status-banner" id="res-cliff-note">
+            <!-- Dynamic insight populated by JS -->
+          </div>
+
+          <div class="status-banner status-banner--ok" id="res-fp-status">
+            <!-- Dynamic PF alert populated by JS -->
+          </div>
+
+          <p class="field-hint" style="margin:0;">Nota metodológica: el resultado refleja el costo puro de energía activa y el recargo por factor de potencia del Pliego de Tarifas N° 21. La factura final emitida por la ANDE añade IVA, tasa de alumbrado público y eventuales cargos administrativos o de conexión.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODOLOGICAL NOTE & SOURCES -->
+    <section aria-label="Notas metodológicas y fuentes">
+      <details class="method-drawer">
+        <summary>Fuentes normativas y criterios de cálculo aplicados en esta Unidad</summary>
+        <p class="prose" style="font-size:0.9375rem;">Los valores monetarios, límites de carga, porcentajes de descuento y penalizaciones de esta guía provienen directamente de la documentación oficial de la Administración Nacional de Electricidad (ANDE) y del marco legal eléctrico paraguayo:</p>
+        <ul style="margin: var(--space-sm) 0 0 0; padding-left: var(--space-md); font-size:0.9375rem; display:flex; flex-direction:column; gap: var(--space-xs);">
+          <li><strong>Pliego de Tarifas N° 21 (Versión Actualizada, noviembre de 2024):</strong> Definiciones de potencia solicitada (ítem 3.19), grupos de consumo (ítem 3.23), recargo por factor de potencia (ítem 4.5), medición y factores de corrección (ítem 4.6) y cuadros tarifarios de Baja Tensión para Categorías 141, 142 y 410 (ítems 5.1.1 y 5.1.2).</li>
+          <li><strong>Reglamento para Instalaciones Eléctricas de Baja Tensión (Resolución N° 146/71, Acta N° 394):</strong> Campo de aplicación (≤ 1.000 V), tensiones y frecuencia normalizadas (50 Hz ±2 %), ubicación de medidores (Num. 11.8), límites monofásicos (Num. 14.4 y 14.5), caídas de tensión máximas (Num. 19.2), puesta a tierra (Num. 22.3) y canalizaciones (Num. 24.9 y 27.5).</li>
+          <li><strong>Ley N° 966/64 (Carta Orgánica de la ANDE) y Ley N° 3480/2008:</strong> Aprobación previa de instalaciones interiores (Art. 104), prohibición de reventa mediante medidores diferenciales (Art. 107), servicio de alumbrado público (Art. 119) y rangos de descuento de la Tarifa Social.</li>
+        </ul>
+      </details>
+    </section>
+
+  </main>
+
+  <script>
+    const PILLARS = [
+      {
+        badge: `Num. 3.1, 3.2, 14.4.2 y 14.5.1 · Reglamento BT`,
+        title: `Tensión de servicio y límites de acometida monofásica`,
+        desc: `Se consideran instalaciones de Baja Tensión aquellas cuya tensión nominal es igual o menor a 1.000 V, operando a frecuencia nominal de 50 Hz (±2 %). La ANDE distribuye en sistemas trifásicos tetrafilares 380/220 V (con neutro a tierra) y redes trifilares de 220 V. Todo circuito monofásico está limitado a 10 A (2.200 W con cos φ = 1), y la acometida monofásica corresponde cuando la carga instalada no supera los 10 kW.`,
+        specs: [
+          { label: `Frecuencia nominal`, val: `50 Hz (±2 %)` },
+          { label: `Límite circuito 1Φ`, val: `10 A / 2.200 W` },
+          { label: `Tope acometida 1Φ`, val: `≤ 10 kW` }
+        ]
+      },
+      {
+        badge: `Art. 107 Ley 966/64 · Num. 11.7.5, 11.7.6 y 11.8.1`,
+        title: `Ubicación de medidores y prohibición de reventa a terceros`,
+        desc: `Los medidores deben instalarse obligatoriamente sobre la línea externa de la propiedad, con frente a la calle pública, permitiendo la lectura e inspección directa del personal de la ANDE sin ingresar al inmueble. El usuario puede colocar medidores diferenciales internos únicamente para control propio (avisando a la ANDE), pero está estrictamente prohibido utilizarlos para proveer o revender energía eléctrica a terceros.`,
+        specs: [
+          { label: `Ubicación obligatoria`, val: `Línea municipal` },
+          { label: `Medidor de control`, val: `Permitido con aviso` },
+          { label: `Venta a terceros`, val: `Prohibida (Art. 107)` }
+        ]
+      },
+      {
+        badge: `Num. 19.1 y 19.2.1 · Reglamento BT`,
+        title: `Caídas de tensión máximas permisibles en circuitos interiores`,
+        desc: `El dimensionamiento de los conductores debe garantizar que la caída de tensión entre el punto inicial y el receptor no supere los umbrales reglamentarios: hasta 4 % en instalaciones de iluminación (dividido en 2 % en el alimentador y 2 % en el circuito terminal) y hasta 5 % en fuerza motriz o calefacción (4 % en alimentador y 1 % en el ramal). Si el suministro proviene de transformador propio a tensión especial, el límite global es 4 %.`,
+        specs: [
+          { label: `Iluminación total`, val: `Máx. 4 % (2 % + 2 %)` },
+          { label: `Fuerza motriz / calor`, val: `Máx. 5 % (4 % + 1 %)` },
+          { label: `Tensión especial (trafo)`, val: `Máx. 4 %` }
+        ]
+      },
+      {
+        badge: `Num. 24.9.1, 27.5.1 y 27.5.2 · Reglamento BT`,
+        title: `Canalizaciones, conductores continuos y empalmes en cajas`,
+        desc: `Todos los conductores pertenecientes a un mismo circuito deben tenderse dentro del mismo tubo en trechos continuos, sin empalmes intermedios ni aislaciones reparadas con cinta dentro de la cañería. Los empalmes y derivaciones se ejecutan exclusivamente dentro de cajas de conexión o derivación con tapa accesible. Los tubos rígidos no metálicos de baja resistencia mecánica solo pueden embutirse en mampostería o ir expuestos, prohibiéndose en losas o elementos estructurales.`,
+        specs: [
+          { label: `Empalmes en tubos`, val: `Prohibidos` },
+          { label: `Derivaciones`, val: `Solo en cajas` },
+          { label: `Tubo PVC liviano`, val: `No apto para losas` }
+        ]
+      },
+      {
+        badge: `Num. 22.3.1 · Reglamento BT`,
+        title: `Puesta a tierra obligatoria de partes metálicas de la instalación`,
+        desc: `Toda masa metálica que en condiciones normales de servicio no deba encontrarse bajo tensión debe conectarse sólidamente a la puesta a tierra de equipo. Esto incluye las estructuras metálicas de tableros, cuadros, cajas de medidores e instrumentos, las canalizaciones y tubos metálicos (que además deben asegurar continuidad eléctrica en toda su extensión), y todas las cajas metálicas de empalme, derivación, mando o protección.`,
+        specs: [
+          { label: `Tableros y medidores`, val: `Conexión a tierra` },
+          { label: `Tubos metálicos`, val: `Continuidad eléctrica` },
+          { label: `Cajas de maniobra`, val: `Aterramiento exigido` }
+        ]
+      },
+      {
+        badge: `Ítem 4.5 Pliego N° 21 · Num. 42.3 Reglamento BT`,
+        title: `Penalización por factor de potencia y grupos electrógenos propios`,
+        desc: `Si el factor de potencia medio mensual cae por debajo de 0,92, el precio de la energía activa (kWh) aumenta un 4,0 % por cada centésimo faltante en todas las categorías. Por debajo de 0,80 es obligatorio corregir la instalación bajo apercibimiento de suspensión del suministro. Asimismo, quienes operen grupos electrógenos propios deben contar con acuerdo previo y dispositivos de no retorno si existe interconexión, pudiendo la ANDE instalar medidor de generación.`,
+        specs: [
+          { label: `Umbral sin recargo`, val: `cos φ ≥ 0,92` },
+          { label: `Recargo por centésimo`, val: `+4,0 % en ₲/kWh` },
+          { label: `Límite de corte`, val: `cos φ < 0,80` }
+        ]
+      }
+    ];
+
+    const PRESETS = {
+      social95: { cat: `141`, kwh: 95, kw: `15`, fp: 0.95 },
+      cliff301: { cat: `142`, kwh: 301, kw: `30`, fp: 0.92 },
+      high650: { cat: `142`, kwh: 650, kw: `60`, fp: 0.94 },
+      comercial85: { cat: `410`, kwh: 500, kw: `60`, fp: 0.85 }
+    };
+
+    let currentChartMode = `total`;
+    let tariffChartInstance = null;
+
+    function formatGs(val) {
+      return Math.round(val).toLocaleString(`es-PY`) + ` ₲`;
+    }
+
+    function formatRate(val) {
+      return val.toLocaleString(`es-PY`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` ₲/kWh`;
+    }
+
+    function selectPillar(index) {
+      const p = PILLARS[index];
+      if (!p) return;
+
+      for (let i = 0; i < PILLARS.length; i++) {
+        const tab = document.getElementById(`pillar-tab-` + i);
+        if (tab) {
+          tab.setAttribute(`aria-selected`, i === index ? `true` : `false`);
+        }
+      }
+
+      const panel = document.getElementById(`pillar-panel`);
+      if (!panel) return;
+      panel.setAttribute(`aria-labelledby`, `pillar-tab-` + index);
+
+      let specsHtml = ``;
+      for (let j = 0; j < p.specs.length; j++) {
+        specsHtml += `<div class="spec-item"><div class="spec-item-label">${p.specs[j].label}</div><div class="spec-item-val">${p.specs[j].val}</div></div>`;
+      }
+
+      panel.innerHTML = `
+        <div>
+          <span class="tag-chip" style="margin-bottom: var(--space-sm);">${p.badge}</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">${p.title}</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">${p.desc}</p>
+        </div>
+        <div class="spec-grid">${specsHtml}</div>
+      `;
+    }
+
+    function updateChecklist() {
+      const checks = document.querySelectorAll(`.req-check`);
+      let count = 0;
+      for (let i = 0; i < checks.length; i++) {
+        if (checks[i].checked) count++;
+      }
+      const badge = document.getElementById(`checklist-badge`);
+      if (badge) {
+        badge.textContent = count + ` de ` + checks.length + ` verificados`;
+      }
+    }
+
+    function getCat142Rate(kwh) {
+      if (kwh <= 50) return { rate: 311.55, band: `0–50 kWh` };
+      if (kwh <= 150) return { rate: 349.89, band: `51–150 kWh` };
+      if (kwh <= 300) return { rate: 365.45, band: `151–300 kWh` };
+      if (kwh <= 500) return { rate: 403.82, band: `301–500 kWh` };
+      if (kwh <= 1000) return { rate: 420.27, band: `501–1.000 kWh` };
+      return { rate: 435.51, band: `> 1.000 kWh` };
+    }
+
+    function getCat141Social(kwh) {
+      const base = getCat142Rate(kwh);
+      let discount = 0;
+      if (kwh <= 100) discount = 0.75;
+      else if (kwh <= 200) discount = 0.50;
+      else if (kwh <= 300) discount = 0.25;
+      return { rate: base.rate, band: base.band, discount: discount };
+    }
+
+    function computeBill(cat, rawKwh, minKwh, fp) {
+      let effectiveCat = cat;
+      let socialExceeded = false;
+      let billedKwh = rawKwh;
+
+      if (cat === `141`) {
+        if (rawKwh > 300) {
+          socialExceeded = true;
+          effectiveCat = `142`;
+        }
+      } else {
+        billedKwh = Math.max(rawKwh, minKwh);
+      }
+
+      let baseRate = 406.00;
+      let bandLabel = `Tarifa única`;
+      let discountPct = 0;
+
+      if (effectiveCat === `141`) {
+        const res = getCat141Social(billedKwh);
+        baseRate = res.rate;
+        bandLabel = res.band;
+        discountPct = res.discount;
+      } else if (effectiveCat === `142`) {
+        const res = getCat142Rate(billedKwh);
+        baseRate = res.rate;
+        bandLabel = res.band;
+      }
+
+      const subtotal = billedKwh * baseRate * (1 - discountPct);
+
+      let penaltyPct = 0;
+      if (fp < 0.92) {
+        const centesimos = Math.round((0.92 - fp) * 100);
+        penaltyPct = centesimos * 4;
+      }
+      const penaltyAmount = subtotal * (penaltyPct / 100);
+      const total = subtotal + penaltyAmount;
+      const unitEffective = billedKwh > 0 ? total / billedKwh : 0;
+
+      return {
+        effectiveCat: effectiveCat,
+        socialExceeded: socialExceeded,
+        appliedMin: (effectiveCat !== `141` && rawKwh < minKwh),
+        billedKwh: billedKwh,
+        baseRate: baseRate,
+        bandLabel: bandLabel,
+        discountPct: discountPct,
+        subtotal: subtotal,
+        penaltyPct: penaltyPct,
+        penaltyAmount: penaltyAmount,
+        total: total,
+        unitEffective: unitEffective
+      };
+    }
+
+    function syncKwhFromSlider(val) {
+      const numEl = document.getElementById(`num-kwh`);
+      if (numEl) numEl.value = val;
+      calculateTariff();
+    }
+
+    function syncKwhFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-kwh`);
+      const numeric = Math.max(0, Math.min(5000, Number(val) || 0));
+      if (sliderEl) sliderEl.value = Math.min(1500, numeric);
+      calculateTariff();
+    }
+
+    function syncFpFromSlider(val) {
+      const numEl = document.getElementById(`num-fp`);
+      if (numEl) numEl.value = Number(val).toFixed(2);
+      calculateTariff();
+    }
+
+    function syncFpFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-fp`);
+      const numeric = Math.max(0.50, Math.min(1.00, Number(val) || 0.92));
+      if (sliderEl) sliderEl.value = Math.max(0.70, numeric).toFixed(2);
+      calculateTariff();
+    }
+
+    function onCategoryChange() {
+      const catEl = document.getElementById(`sim-cat`);
+      const hintEl = document.getElementById(`cat-rule-hint`);
+      const kwSelect = document.getElementById(`sim-kw`);
+      const kwHint = document.getElementById(`kw-hint`);
+      if (!catEl || !hintEl || !kwSelect || !kwHint) return;
+
+      const cat = catEl.value;
+      if (cat === `141`) {
+        hintEl.textContent = `Llave limitadora hasta 16 A · consumo máximo 300 kWh/mes · subsidio Ley N° 3480/2008.`;
+        kwSelect.disabled = true;
+        kwHint.textContent = `En Consumo Social la llave limitadora máxima reglamentaria es de 16 A (sin tabla de carga contratada).`;
+      } else if (cat === `142`) {
+        hintEl.textContent = `Carga contratada hasta 30 kW · 6 fajas escalonadas aplicables a la totalidad del consumo.`;
+        kwSelect.disabled = false;
+        kwHint.textContent = `Si el consumo medido es menor al mínimo, se factura el piso obligatorio.`;
+      } else {
+        hintEl.textContent = `Locales comerciales, oficinas o servicios · tarifa única de 406,00 ₲/kWh hasta 30 kW.`;
+        kwSelect.disabled = false;
+        kwHint.textContent = `Aplica el mismo cuadro de consumo mínimo obligatorio que en Residencial.`;
+      }
+      calculateTariff();
+    }
+
+    function loadPreset(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+      const catEl = document.getElementById(`sim-cat`);
+      const numKwh = document.getElementById(`num-kwh`);
+      const sliderKwh = document.getElementById(`slider-kwh`);
+      const kwEl = document.getElementById(`sim-kw`);
+      const numFp = document.getElementById(`num-fp`);
+      const sliderFp = document.getElementById(`slider-fp`);
+
+      if (catEl) catEl.value = preset.cat;
+      if (numKwh) numKwh.value = preset.kwh;
+      if (sliderKwh) sliderKwh.value = Math.min(1500, preset.kwh);
+      if (kwEl) kwEl.value = preset.kw;
+      if (numFp) numFp.value = preset.fp.toFixed(2);
+      if (sliderFp) sliderFp.value = Math.max(0.70, preset.fp).toFixed(2);
+
+      onCategoryChange();
+    }
+
+    function calculateTariff() {
+      const catEl = document.getElementById(`sim-cat`);
+      const kwhEl = document.getElementById(`num-kwh`);
+      const kwEl = document.getElementById(`sim-kw`);
+      const fpEl = document.getElementById(`num-fp`);
+
+      if (!catEl || !kwhEl || !kwEl || !fpEl) return;
+
+      const cat = catEl.value;
+      const rawKwh = Math.max(0, Math.round(Number(kwhEl.value) || 0));
+      const minKwh = Number(kwEl.value) || 15;
+      const fp = Math.max(0.50, Math.min(1.00, Number(fpEl.value) || 0.92));
+
+      const res = computeBill(cat, rawKwh, minKwh, fp);
+
+      const elTotal = document.getElementById(`res-total`);
+      const elEff = document.getElementById(`res-effective-rate`);
+      const elBilled = document.getElementById(`res-kwh-billed`);
+      const elBand = document.getElementById(`res-band`);
+      const elDisc = document.getElementById(`res-discount`);
+      const elSub = document.getElementById(`res-subtotal`);
+      const elFpPen = document.getElementById(`res-fp-penalty`);
+      const elCliff = document.getElementById(`res-cliff-note`);
+      const elFpStatus = document.getElementById(`res-fp-status`);
+
+      if (elTotal) elTotal.textContent = formatGs(res.total);
+      if (elEff) elEff.textContent = formatRate(res.unitEffective) + ` efectivo`;
+      if (elBilled) {
+        elBilled.textContent = res.billedKwh + ` kWh` + (res.appliedMin ? ` (mínimo obligatorio)` : ``);
+      }
+      if (elBand) {
+        elBand.textContent = res.bandLabel + ` · ` + formatRate(res.baseRate);
+      }
+      if (elDisc) {
+        if (res.discountPct > 0) {
+          elDisc.textContent = Math.round(res.discountPct * 100) + ` % (−` + formatGs(res.billedKwh * res.baseRate * res.discountPct) + `)`;
+        } else {
+          elDisc.textContent = `0 % (no aplica)`;
+        }
+      }
+      if (elSub) elSub.textContent = formatGs(res.subtotal);
+      if (elFpPen) {
+        elFpPen.textContent = res.penaltyPct > 0
+          ? `+` + res.penaltyPct + ` % (+` + formatGs(res.penaltyAmount) + `)`
+          : `0 % (0 ₲)`;
+      }
+
+      if (elCliff) {
+        elCliff.className = `status-banner`;
+        if (res.socialExceeded) {
+          elCliff.classList.add(`status-banner--warn`);
+          const billAt300 = computeBill(`141`, 300, minKwh, fp).total;
+          elCliff.innerHTML = `<strong>Límite de Tarifa Social superado:</strong> al consumir ${rawKwh} kWh (más de 300 kWh), se pierde el subsidio de la Ley N° 3480/2008 y la factura pasa automáticamente al régimen Residencial Cat. 142. Con 300 kWh pagaría ${formatGs(billAt300)}.`;
+        } else if (res.effectiveCat === `141` && (rawKwh === 101 || rawKwh === 201 || (rawKwh > 100 && rawKwh <= 115) || (rawKwh > 200 && rawKwh <= 215))) {
+          const prevThreshold = rawKwh <= 150 ? 100 : 200;
+          const prevBill = computeBill(`141`, prevThreshold, minKwh, fp).total;
+          elCliff.classList.add(`status-banner--warn`);
+          elCliff.innerHTML = `<strong>Efecto escalón en Tarifa Social:</strong> superar los ${prevThreshold} kWh redujo el subsidio legal en 25 puntos porcentuales sobre toda la factura. Si hubiera mantenido el consumo en ${prevThreshold} kWh, el importe habría sido de ${formatGs(prevBill)}.`;
+        } else if (res.effectiveCat === `142` && ((rawKwh > 50 && rawKwh <= 60) || (rawKwh > 150 && rawKwh <= 170) || (rawKwh > 300 && rawKwh <= 330) || (rawKwh > 500 && rawKwh <= 535) || (rawKwh > 1000 && rawKwh <= 1045))) {
+          let prevCap = 50;
+          if (rawKwh > 1000) prevCap = 1000;
+          else if (rawKwh > 500) prevCap = 500;
+          else if (rawKwh > 300) prevCap = 300;
+          else if (rawKwh > 150) prevCap = 150;
+          const prevBill = computeBill(`142`, prevCap, minKwh, fp).total;
+          const diff = res.total - prevBill;
+          elCliff.classList.add(`status-banner--warn`);
+          elCliff.innerHTML = `<strong>Salto de faja única detectado:</strong> al pasar el umbral de ${prevCap} kWh, toda la energía del mes subió de escala tarifaria. Esos ${rawKwh - prevCap} kWh extra añadieron ${formatGs(diff)} a la factura respecto a ${prevCap} kWh.`;
+        } else if (res.effectiveCat === `142` && rawKwh > 500) {
+          const alt410 = computeBill(`410`, rawKwh, minKwh, fp).total;
+          elCliff.innerHTML = `<strong>Referencia comparativa:</strong> por encima de 500 kWh, la tarifa residencial (420,27 o 435,51 ₲/kWh) supera la tarifa plana comercial Cat. 410 (406,00 ₲/kWh, que para este consumo sería ${formatGs(alt410)}), aunque la categoría se asigna obligatoriamente según el uso real del inmueble.`;
+        } else {
+          elCliff.innerHTML = `<strong>Cálculo en regla:</strong> en ${res.effectiveCat === `410` ? `Categoría 410 (Otros)` : `Categoría ` + res.effectiveCat}, todo el consumo facturable (${res.billedKwh} kWh) se liquida a ${formatRate(res.baseRate)}${res.discountPct > 0 ? ` con ` + Math.round(res.discountPct * 100) + ` % de descuento social` : ``}.`;
+        }
+      }
+
+      if (elFpStatus) {
+        if (fp < 0.80) {
+          elFpStatus.className = `status-banner status-banner--error`;
+          elFpStatus.innerHTML = `<strong>Incumplimiento crítico (cos φ &lt; 0,80):</strong> además del recargo del ${res.penaltyPct} %, el ítem 4.5 del Pliego N° 21 obliga al cliente a corregir el factor de potencia hasta al menos 0,80 mediante bancos de condensadores; de lo contrario, la ANDE puede suspender el suministro.`;
+        } else if (fp < 0.92) {
+          const centesimos = Math.round((0.92 - fp) * 100);
+          elFpStatus.className = `status-banner status-banner--warn`;
+          elFpStatus.innerHTML = `<strong>Penalización activa (0,80 ≤ cos φ &lt; 0,92):</strong> hay ${centesimos} centésimo${centesimos === 1 ? `` : `s`} por debajo de 0,92, lo que aplica un recargo del ${res.penaltyPct} % (+${formatGs(res.penaltyAmount)}) sobre la energía activa.`;
+        } else {
+          elFpStatus.className = `status-banner status-banner--ok`;
+          elFpStatus.innerHTML = `<strong>Factor de potencia conforme (cos φ ≥ 0,92):</strong> la instalación no registra penalización por energía reactiva bajo el ítem 4.5 del Pliego de Tarifas N° 21.`;
+        }
+      }
+    }
+
+    function buildChartData(mode) {
+      const points = [];
+      for (let k = 10; k <= 1200; k += 10) {
+        points.push(k);
+      }
+      // Ensure exact threshold points appear for crisp step cliffs
+      const critical = [50, 51, 100, 101, 150, 151, 200, 201, 300, 301, 500, 501, 1000, 1001];
+      for (let i = 0; i < critical.length; i++) {
+        if (points.indexOf(critical[i]) === -1) points.push(critical[i]);
+      }
+      points.sort(function(a, b) { return a - b; });
+
+      const s142 = [];
+      const s410 = [];
+      const s141 = [];
+
+      for (let j = 0; j < points.length; j++) {
+        const k = points[j];
+        const b142 = computeBill(`142`, k, 15, 0.92);
+        const b410 = computeBill(`410`, k, 15, 0.92);
+        const b141 = k <= 300 ? computeBill(`141`, k, 0, 0.92) : null;
+
+        if (mode === `total`) {
+          s142.push({ x: k, y: Math.round(b142.total) });
+          s410.push({ x: k, y: Math.round(b410.total) });
+          if (b141) s141.push({ x: k, y: Math.round(b141.total) });
+        } else {
+          s142.push({ x: k, y: Number(b142.unitEffective.toFixed(2)) });
+          s410.push({ x: k, y: Number(b410.unitEffective.toFixed(2)) });
+          if (b141) s141.push({ x: k, y: Number(b141.unitEffective.toFixed(2)) });
+        }
+      }
+
+      return { s142: s142, s410: s410, s141: s141 };
+    }
+
+    function setChartMode(mode) {
+      currentChartMode = mode;
+      const btnTotal = document.getElementById(`btn-mode-total`);
+      const btnUnit = document.getElementById(`btn-mode-unit`);
+      if (btnTotal) btnTotal.setAttribute(`aria-pressed`, mode === `total` ? `true` : `false`);
+      if (btnUnit) btnUnit.setAttribute(`aria-pressed`, mode === `unit` ? `true` : `false`);
+      renderTariffChart();
+    }
+
+    function renderTariffChart() {
+      const canvas = document.getElementById(`tariffChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const color1 = styles.getPropertyValue(`--data-1`).trim();
+      const color2 = styles.getPropertyValue(`--data-2`).trim();
+      const color3 = styles.getPropertyValue(`--data-3`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+      const textColor = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const inkColor = styles.getPropertyValue(`--on-surface`).trim();
+      const labelFont = styles.getPropertyValue(`--font-label`).trim();
+
+      const data = buildChartData(currentChartMode);
+
+      if (tariffChartInstance) {
+        tariffChartInstance.destroy();
+      }
+
+      tariffChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          datasets: [
+            {
+              label: `Cat. 142 Residencial`,
+              data: data.s142,
+              borderColor: color1,
+              backgroundColor: color1,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0
+            },
+            {
+              label: `Cat. 410 Otros`,
+              data: data.s410,
+              borderColor: color2,
+              backgroundColor: color2,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0
+            },
+            {
+              label: `Cat. 141 Social (≤ 300 kWh)`,
+              data: data.s141,
+              borderColor: color3,
+              backgroundColor: color3,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: `nearest`,
+            axis: `x`,
+            intersect: false
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: inkColor,
+              titleFont: { family: labelFont, size: 12 },
+              bodyFont: { family: labelFont, size: 12 },
+              callbacks: {
+                title: function(items) {
+                  if (!items.length) return ``;
+                  return `Consumo: ` + items[0].parsed.x + ` kWh/mes`;
+                },
+                label: function(ctx) {
+                  const v = ctx.parsed.y;
+                  if (currentChartMode === `total`) {
+                    return ctx.dataset.label + `: ` + Math.round(v).toLocaleString(`es-PY`) + ` ₲`;
+                  }
+                  return ctx.dataset.label + `: ` + v.toLocaleString(`es-PY`, { minimumFractionDigits: 2 }) + ` ₲/kWh`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: `linear`,
+              min: 0,
+              max: 1200,
+              title: {
+                display: true,
+                text: `CONSUMO MENSUAL (kWh)`,
+                color: textColor,
+                font: { family: labelFont, size: 11, weight: `600` }
+              },
+              grid: { color: gridColor },
+              ticks: {
+                stepSize: 150,
+                color: textColor,
+                font: { family: labelFont, size: 11 }
+              }
+            },
+            y: {
+              min: 0,
+              title: {
+                display: true,
+                text: currentChartMode === `total` ? `IMPORTE ENERGÍA (₲/MES)` : `TARIFA EFECTIVA (₲/kWh)`,
+                color: textColor,
+                font: { family: labelFont, size: 11, weight: `600` }
+              },
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                font: { family: labelFont, size: 11 },
+                callback: function(val) {
+                  return Number(val).toLocaleString(`es-PY`);
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      selectPillar(0);
+      updateChecklist();
+      onCategoryChange();
+      renderTariffChart();
+    });
+  </script>
+</body>
+</html>
